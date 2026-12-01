@@ -71,4 +71,8 @@ export const profile = {
   interests: ["Jeux vidéo", "Musique", "Cinéma", "Football", "Cuisine"],
 };
 
-export const siteUrl = "https://mathys-blonbou.netlify.app";
+// Adresse publique du site, utilisée pour le SEO (sitemap, Open Graph).
+// Sur Vercel, elle est fournie automatiquement au build (domaine de production,
+// y compris un nom de domaine perso) ; en local, on retombe sur localhost.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = vercelHost ? `https://${vercelHost}` : "http://localhost:3000";

@@ -1,6 +1,6 @@
 # Portfolio · Mathys Blonbou
 
-Site perso en **Next.js 16 + TypeScript**, exporté en HTML statique et déployé sur Netlify.
+Site perso en **Next.js 16 + TypeScript**, exporté en HTML statique et déployé sur Vercel.
 
 ## Lancer en local
 
@@ -30,4 +30,5 @@ Palette « automne », sombre par défaut avec une version claire. Les couleurs 
 
 ## Déploiement
 
-`netlify.toml` lance `npm run build` et publie `out/`.
+Hébergé sur **Vercel**, connecté au dépôt GitHub : chaque push sur `main` met le site en ligne, et chaque pull request a son aperçu.
+Vercel détecte Next.js tout seul, aucune configuration n'est nécessaire. L'adresse publique utilisée pour le SEO est lue au build (`VERCEL_PROJECT_PRODUCTION_URL`).
