@@ -27,7 +27,7 @@ All existing content stays (experience, education, stack, languages, interests):
 
 ## Positioning
 
-A developer and engineering student (BUT Informatique IUT Nancy-Charlemagne, now Efrei Paris engineering cycle) who ships real software in production contexts: Rust in EV charging infrastructure (OCPP proxy at Technocity), Oracle SQL data automation in a social-housing ERP (SIKOA). Came to computing through video games. Self-taught streak (LeetCode, picking up Rust on real projects). Available for general freelance development work, not only showcase websites.
+A developer and engineering student (BUT Informatique IUT Nancy-Charlemagne, now Efrei Paris engineering cycle) who ships real software in production contexts: Rust in EV charging infrastructure (OCPP proxy at Technocity), Oracle SQL data automation in a social-housing ERP (SIKOA). Came to computing through video games. Self-taught streak (LeetCode, picking up Rust on real projects). Available for general freelance development work, not only showcase websites. Since 2026 he builds and maintains websites for artisans and independents in Essonne. Career direction: security (confirmed Dec 2026).
 
 ## Operating Context
 
@@ -47,12 +47,13 @@ A developer and engineering student (BUT Informatique IUT Nancy-Charlemagne, now
 ## Brand Commitments
 
 - Name: Mathys Blonbou. Voice: first person, plain, sincere French ("C'est le jeu vidéo qui m'a amené à l'informatique"), no corporate buzzwords.
-- Visual stance (owner's standing preference, Dec 2026): simple and efficient in appearance; the added value lives in small details (scroll effects, a refined background, micro-interactions) that make a visitor think "nice". Eccentric themed worlds (workshop, metro map, trading cards, hand-drawn zine) were explicitly rejected. Craft bar: linear.app, rauno.me, emilkowal.ski.
+- Visual stance (owner's standing preference, Dec 2026): simple and efficient in appearance; the added value lives in small details (scroll effects, a refined background, micro-interactions) that make a visitor think "nice". Eccentric themed worlds (workshop, metro map, trading cards, hand-drawn zine) were explicitly rejected. Craft bar: linear.app, rauno.me, emilkowal.ski. From his own sketch he kept: his avatar as a guide in a speech bubble, and the parcours on a globe; he wants less linearity and more scroll motion, and long content (like the OCPP project) folded until clicked.
 - Contact: blonboumathys.contact@gmail.com, GitHub zeryzez, LinkedIn, LeetCode, CV at `/cv.pdf`.
 
 ## Evidence on Hand
 
 - `public/cv.pdf`.
+- His own avatar: `public/avatar/mathys.glb` (rigged 3D model made by the owner in an online Mii creator), `public/avatar/mathys.webp` and `mathys-mini.webp` (renders of the same avatar from his own sketch). Use it as his personal guide, never as a brand mark.
 - Experience, education, stack, languages and interests in `data/profile.ts`.
 - Project texts in `data/projects.ts`.
 - **No images, screenshots or videos** exist for any project (`public/` holds only the CV). Do not fabricate screenshots, metrics, clients, testimonials or results. Diagrams of the OCPP principle are allowed.

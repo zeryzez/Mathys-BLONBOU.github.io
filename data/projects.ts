@@ -46,7 +46,7 @@ export const projects: Project[] = [
       {
         title: "Contexte",
         body: [
-          "Technocity, à Essey-lès-Nancy, développe des bornes de recharge pour véhicules électriques et des solutions de gestion de stationnement. J'y suis apprenti développeur système et réseau depuis août 2025.",
+          "Technocity, à Essey-lès-Nancy, développe des bornes de recharge pour véhicules électriques et des solutions de gestion de stationnement. J'y ai été apprenti développeur système et réseau d'août 2025 à août 2026.",
           "Les bornes et leur supervision (le logiciel qui les pilote à distance) dialoguent avec OCPP, le protocole standard de la recharge : chaque échange est une trame, un message qui part de la borne ou de la supervision.",
         ],
       },

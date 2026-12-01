@@ -1,8 +1,9 @@
-import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import CopyEmail from "@/components/CopyEmail";
-import OcppDiagram from "@/components/OcppDiagram";
-import { profile, type Entry } from "@/data/profile";
+import AvatarGuide from "@/components/AvatarGuide";
+import JourneyGlobe from "@/components/JourneyGlobe";
+import ProjectDisclosure from "@/components/ProjectDisclosure";
+import { journey, profile } from "@/data/profile";
 import { featuredProjects, otherProjects } from "@/data/projects";
 import styles from "./page.module.css";
 
@@ -29,26 +30,6 @@ function AnimatedName({ name }: { name: string }) {
   );
 }
 
-function Timeline({ items }: { items: Entry[] }) {
-  return (
-    <ol className={styles.timeline}>
-      {items.map((e) => (
-        <li key={`${e.title}-${e.org}`} className={`${styles.step} reveal`}>
-          <span className={`mono ${styles.when}`}>{e.period}</span>
-          <div className={styles.stepBody}>
-            <h4 className={styles.stepTitle}>
-              {e.title}
-              {e.kind && <span className={styles.kind}>{e.kind}</span>}
-            </h4>
-            <p className={styles.org}>{e.org}</p>
-            {e.details && <p className={styles.details}>{e.details}</p>}
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 export default function Home() {
   const facts = [
     ...profile.stack.map((s) => ({ label: s.label, value: s.items.join(", ") })),
@@ -60,6 +41,7 @@ export default function Home() {
     <div className={`container ${styles.page}`}>
       {/* Qui je suis */}
       <section className={styles.hero} aria-labelledby="titre">
+        <div className={styles.heroText}>
         <h1 id="titre" className={styles.name}>
           <AnimatedName name={profile.name} />
         </h1>
@@ -74,6 +56,10 @@ export default function Home() {
           <a href={profile.links.cv} target="_blank" rel="noreferrer" className={styles.secondary}>
             Mon CV <Arrow dir="out" />
           </a>
+        </div>
+        </div>
+        <div className={styles.heroGuide}>
+          <AvatarGuide lines={profile.greeting} />
         </div>
       </section>
 
@@ -114,23 +100,11 @@ export default function Home() {
           </h2>
         </header>
 
-        {featuredProjects.map((p) => (
-          <Link key={p.slug} href={`/projets/${p.slug}/`} className={`${styles.feature} reveal`}>
-            <div className={styles.featureText}>
-              <h3 className={styles.featureTitle}>{p.title}</h3>
-              <p className="mono">{[p.context, p.year].filter(Boolean).join(" · ")}</p>
-              <p className={styles.featureLead}>{p.summary}</p>
-              <span className={styles.more}>
-                Lire l&apos;étude de cas <Arrow className={styles.nudge} />
-              </span>
-            </div>
-            {p.diagram === "ocpp" && (
-              <div className={styles.featureArt}>
-                <OcppDiagram caption={false} />
-              </div>
-            )}
-          </Link>
-        ))}
+        <div className="reveal">
+          {featuredProjects.map((p) => (
+            <ProjectDisclosure key={p.slug} project={p} />
+          ))}
+        </div>
 
         <ul className={styles.works}>
           {otherProjects.map((p) => (
@@ -159,17 +133,9 @@ export default function Home() {
           <h2 id="titre-parcours" className={`${styles.h2} reveal`}>
             Parcours
           </h2>
+          <p className={`${styles.intro} reveal`}>De Palaiseau à la Guadeloupe, en passant par Nancy : chaque étape, là où elle s&apos;est passée.</p>
         </header>
-        <div className={styles.parcours}>
-          <div>
-            <h3 className={styles.h3}>Expérience</h3>
-            <Timeline items={profile.experience} />
-          </div>
-          <div>
-            <h3 className={styles.h3}>Formation</h3>
-            <Timeline items={profile.education} />
-          </div>
-        </div>
+        <JourneyGlobe entries={journey} />
       </section>
 
       {/* À propos */}

@@ -1,32 +1,9 @@
 .backdrop {
-  --mx: 30vw;
-  --my: 22vh;
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: var(--bg);
-}
-
-/* Grille de points : visible seulement autour du halo, et très faiblement ailleurs */
-.backdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle at center, var(--dot) 1px, transparent 1.5px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.18) 60%, rgba(0, 0, 0, 0.18) 100%);
-  mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.18) 60%, rgba(0, 0, 0, 0.18) 100%);
-}
-
-/* Halo chaud sous le pointeur */
-.backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(520px circle at var(--mx) var(--my), var(--spot), transparent 70%);
-  opacity: 0.9;
-  transition: opacity 0.6s var(--ease-out);
+  background: radial-gradient(900px 600px at 78% 8%, var(--spot), transparent 70%), var(--bg);
 }
 
 /* Grain fin, très discret, sur tout le fond */
@@ -42,9 +19,4 @@
 :global(:root[data-theme="light"]) .grain {
   filter: invert(1);
   opacity: 0.05;
-}
-
-/* Avant le premier mouvement, ou sans pointeur fin : halo posé en haut à gauche */
-.backdrop:not([data-live])::after {
-  opacity: 0.7;
 }
