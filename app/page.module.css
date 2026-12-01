@@ -1,0 +1,300 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(72px, 11vw, 136px);
+  padding-top: clamp(32px, 6vw, 72px);
+  padding-bottom: 48px;
+}
+
+/* ---------- Présentation : texte centré ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+}
+
+.title {
+  font-size: clamp(42px, 8vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.title span {
+  color: var(--accent);
+}
+
+.lead {
+  font-size: clamp(18px, 2.1vw, 22px);
+  line-height: 1.5;
+  max-width: 34em;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.lead span {
+  color: var(--muted);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 80px;
+}
+
+.sectionTitle {
+  font: inherit;
+  color: inherit;
+}
+
+/* Sous-titre de groupe (Expérience, Formation…) : une seule colonne, lecture de haut en bas */
+.group {
+  display: flex;
+  flex-direction: column;
+  padding-top: 36px;
+}
+
+.groupTitle {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  padding-bottom: 10px;
+}
+
+/* ---------- Parcours : une rangée par expérience, comme la liste des projets ---------- */
+.entry {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 6px 24px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.period {
+  font-variant-numeric: tabular-nums;
+}
+
+.entryBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.entryTitle {
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.org {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.details {
+  font-size: 15px;
+  margin-top: 6px;
+  max-width: 60ch;
+}
+
+.kind {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ---------- Projets ---------- */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: clamp(19px, 2.4vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  transition: color 0.2s;
+}
+
+.rowSub {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.arrow {
+  color: var(--muted);
+  font-size: 18px;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.thumb {
+  position: absolute;
+  right: 56px;
+  top: 50%;
+  width: 240px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 16px 40px var(--shadow);
+  opacity: 0;
+  transform: translateY(-50%) scale(0.96) rotate(-1deg);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.25s;
+}
+
+.row:hover .rowTitle,
+.row:focus-visible .rowTitle {
+  color: var(--accent);
+}
+
+.row:hover .arrow,
+.row:focus-visible .arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+.row:hover .thumb {
+  opacity: 1;
+  transform: translateY(-50%) scale(1) rotate(-1deg);
+}
+
+@media (hover: none), (max-width: 860px) {
+  .thumb {
+    display: none;
+  }
+}
+
+/* ---------- À propos : un texte, puis des rangées libellé → valeur ---------- */
+.aboutText {
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.55;
+  max-width: 40em;
+  padding-top: 28px;
+  padding-bottom: 12px;
+}
+
+.facts {
+  margin: 0;
+  padding-top: 24px;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 6px 24px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.fact:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.fact dd {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 28px;
+}
+
+.contactLead {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  font-size: 15px;
+}
+
+.links a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.links a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Mobile : les rangées passent sur une colonne, toujours de haut en bas ---------- */
+@media (max-width: 680px) {
+  .entry,
+  .fact {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .entry .period,
+  .fact dt {
+    grid-column: 1 / -1;
+  }
+
+  .entry .kind {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .entry .period {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .entryBody {
+    grid-column: 1 / -1;
+  }
+
+  .fact dd {
+    grid-column: 1 / -1;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 16px;
+  }
+
+  .row > .mono {
+    grid-row: 1;
+  }
+
+  .rowText {
+    grid-row: 2;
+  }
+
+  .arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
