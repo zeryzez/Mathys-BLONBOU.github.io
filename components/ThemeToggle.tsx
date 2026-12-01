@@ -5,10 +5,6 @@ import styles from "./ThemeToggle.module.css";
 
 type Theme = "dark" | "light";
 
-type ViewTransitionDoc = Document & {
-  startViewTransition?: (cb: () => void) => { ready: Promise<void> };
-};
-
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("dark");
 
@@ -26,25 +22,8 @@ export default function ThemeToggle() {
     }
   }
 
-  function toggle(e: React.MouseEvent<HTMLButtonElement>) {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    const doc = document as ViewTransitionDoc;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Sans View Transitions, en mouvement réduit ou onglet masqué : changement direct.
-    if (!doc.startViewTransition || still || document.visibilityState !== "visible") return apply(next);
-
-    // Le nouveau thème se répand en cercle depuis le bouton.
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = r.left + r.width / 2;
-    const y = r.top + r.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const t = doc.startViewTransition(() => apply(next));
-    t.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
-      );
-    });
+  function toggle() {
+    apply(theme === "dark" ? "light" : "dark");
   }
 
   const label = theme === "dark" ? "Passer en thème clair" : "Passer en thème sombre";

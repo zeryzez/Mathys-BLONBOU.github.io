@@ -9,57 +9,11 @@
 
 /* ---------- Qui je suis ---------- */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
-  min-height: min(72vh, 660px);
-}
-
-.heroText {
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-
-.heroGuide {
-  justify-self: end;
-}
-
-/* En quittant l'écran, le texte et l'avatar s'éloignent à deux vitesses différentes */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .heroText,
-    .heroGuide {
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-
-    .heroText {
-      animation-name: driftText;
-    }
-
-    .heroGuide {
-      animation-name: driftGuide;
-    }
-  }
-}
-
-@keyframes driftText {
-  to {
-    opacity: 0;
-    transform: translateY(-40px);
-    filter: blur(6px);
-  }
-}
-
-@keyframes driftGuide {
-  to {
-    opacity: 0;
-    transform: translateY(-140px) rotate(-4deg);
-  }
+  min-height: min(68vh, 620px);
+  justify-content: center;
 }
 
 .name {
@@ -67,71 +21,6 @@
   line-height: 0.94;
   letter-spacing: -0.04em;
   font-weight: 600;
-}
-
-.nameLetters {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.24em;
-}
-
-.word {
-  display: inline-flex;
-  white-space: nowrap;
-}
-
-.letter {
-  display: inline-block;
-}
-
-/* Unique animation d'arrivée : les lettres montent d'un flou léger, une à une. */
-@media (prefers-reduced-motion: no-preference) {
-  .letter {
-    animation: rise 0.9s var(--ease-out) both;
-    animation-delay: calc(80ms + var(--i) * 28ms);
-  }
-
-  .role,
-  .lead,
-  .actions {
-    animation: fade 0.9s var(--ease-out) both;
-  }
-
-  .role {
-    animation-delay: 420ms;
-  }
-
-  .lead {
-    animation-delay: 500ms;
-  }
-
-  .actions {
-    animation-delay: 580ms;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
-    filter: blur(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .role {
@@ -253,52 +142,9 @@
 
 /* ---------- Services : trois colonnes séparées par des filets ---------- */
 .services {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--line);
-}
-
-/* Filet d'accent qui se trace sur toute la largeur au défilement */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .services::after {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      transform-origin: left;
-      animation: draw linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 45%;
-    }
-
-    .service {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-
-    .service:nth-child(2) {
-      animation-range: entry 8% entry 78%;
-    }
-
-    .service:nth-child(3) {
-      animation-range: entry 16% entry 86%;
-    }
-  }
-}
-
-@keyframes draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
 }
 
 .service {
@@ -420,6 +266,86 @@
   color: var(--fg);
 }
 
+/* ---------- Parcours : un rail qui se remplit au défilement ---------- */
+.parcours {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-left: 26px;
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+
+.timeline::after {
+  background: var(--accent);
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  z-index: 1;
+}
+
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stepTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.kind {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.when {
+  color: var(--muted);
+}
+
 /* ---------- À propos ---------- */
 .about {
   font-size: clamp(18px, 2vw, 21px);
@@ -462,15 +388,6 @@
 
 /* ---------- Tablette et mobile ---------- */
 @media (max-width: 900px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: auto;
-  }
-
-  .heroGuide {
-    justify-self: stretch;
-  }
-
   .services {
     grid-template-columns: 1fr;
   }
@@ -484,9 +401,17 @@
   .service + .service {
     border-top: 1px solid var(--line);
   }
+
+  .parcours {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
+  .hero {
+    min-height: auto;
+  }
+
   .work,
   .fact {
     grid-template-columns: minmax(0, 1fr);
@@ -504,6 +429,9 @@
 
   .work .workTech {
     order: 3;
+  }
+
+  .workTech {
     white-space: normal;
   }
 }

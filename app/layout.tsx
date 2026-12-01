@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
-import Backdrop from "@/components/Backdrop";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { profile, siteUrl } from "@/data/profile";
@@ -35,8 +34,7 @@ export const viewport: Viewport = {
 };
 
 // Avant le premier affichage : thème mémorisé, sinon celui du système. Évite un flash.
-// `?static` dans l'URL coupe les animations (captures d'écran, impression).
-const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;if(/[?&]static/.test(location.search))document.documentElement.dataset.static=""}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -48,7 +46,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#contenu">
           Aller au contenu
         </a>
-        <Backdrop />
         <Header />
         <main id="contenu">{children}</main>
         <Footer />

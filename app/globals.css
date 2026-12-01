@@ -10,8 +10,6 @@
   --line: #2a2522;
   --accent: #e8674b;
   --accent-fg: #160d09;
-  --dot: rgba(242, 236, 229, 0.11);
-  --spot: rgba(232, 103, 75, 0.13);
   --font-sans: var(--font-text), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
   --page: 1080px;
@@ -29,8 +27,6 @@
   --line: #e2d9cf;
   --accent: #b8432c;
   --accent-fg: #fff8f4;
-  --dot: rgba(31, 25, 21, 0.13);
-  --spot: rgba(184, 67, 44, 0.1);
   color-scheme: light;
 }
 
@@ -174,45 +170,6 @@ html {
 .link:hover {
   color: var(--accent);
   text-decoration-color: currentColor;
-}
-
-/* Apparition au défilement : le contenu est visible par défaut,
-   l'animation ne s'applique que si le navigateur gère les animations liées au scroll. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-    filter: blur(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-/* Changement de thème : révélation circulaire depuis le bouton (View Transitions) */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html[data-static] *,
-html[data-static] *::before,
-html[data-static] *::after {
-  animation: none !important;
-  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
