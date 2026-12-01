@@ -36,10 +36,6 @@ export default function Home() {
     <div className={`container ${styles.page}`}>
       {/* Présentation */}
       <section className={styles.hero} aria-labelledby="titre">
-        <figure className={styles.photo}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/mathys.webp" alt={`Portrait de ${profile.name}`} width={574} height={584} />
-        </figure>
         <p className="mono">{profile.role}</p>
         <h1 id="titre" className={styles.title}>
           Salut, moi c&apos;est <span>{profile.firstName}</span>.

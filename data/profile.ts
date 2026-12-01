@@ -15,7 +15,7 @@ export const profile = {
   firstName: "Mathys",
   role: "Développeur · élève ingénieur",
   city: "Nancy",
-  email: "mathys2004.b@gmail.com",
+  email: "blonboumathys.contact@gmail.com",
   intro:
     "Diplômé du BUT Informatique de l'IUT Nancy-Charlemagne, je suis maintenant élève ingénieur à l'Efrei Paris. C'est le jeu vidéo qui m'a amené à l'informatique.",
   introMore:

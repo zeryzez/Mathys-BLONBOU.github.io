@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title: `${profile.name} · ${profile.role}`,
     description,
-    images: [{ url: "/mathys.webp", width: 574, height: 584, alt: `Portrait de ${profile.name}` }],
   },
   twitter: { card: "summary" },
 };
