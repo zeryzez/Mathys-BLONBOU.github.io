@@ -1,28 +1,51 @@
 import Link from "next/link";
+import Arrow from "@/components/Arrow";
 import CopyEmail from "@/components/CopyEmail";
+import OcppDiagram from "@/components/OcppDiagram";
 import { profile, type Entry } from "@/data/profile";
 import { featuredProjects, otherProjects } from "@/data/projects";
-import OcppDiagram from "@/components/OcppDiagram";
 import styles from "./page.module.css";
 
-function EntryGroup({ title, items }: { title: string; items: Entry[] }) {
+const quoteHref = `mailto:${profile.email}?subject=${encodeURIComponent("Demande de devis")}`;
+
+/** Le nom, lettre par lettre, pour l'unique animation d'arrivée de la page. */
+function AnimatedName({ name }: { name: string }) {
+  let i = 0;
   return (
-    <div className={styles.group}>
-      <h3 className={styles.groupTitle}>{title}</h3>
-      <ul>
-        {items.map((e) => (
-          <li key={`${e.title}-${e.org}`} className={styles.entry}>
-            <span className={`mono ${styles.period}`}>{e.period}</span>
-            <div className={styles.entryBody}>
-              <p className={styles.entryTitle}>{e.title}</p>
-              <p className={styles.org}>{e.org}</p>
-              {e.details && <p className={styles.details}>{e.details}</p>}
-            </div>
-            {e.kind ? <span className={styles.kind}>{e.kind}</span> : <span />}
-          </li>
+    <>
+      <span className="sr-only">{name}</span>
+      <span aria-hidden="true" className={styles.nameLetters}>
+        {name.split(" ").map((word) => (
+          <span key={word} className={styles.word}>
+            {[...word].map((ch) => (
+              <span key={i} className={styles.letter} style={{ "--i": i++ } as React.CSSProperties}>
+                {ch}
+              </span>
+            ))}
+          </span>
         ))}
-      </ul>
-    </div>
+      </span>
+    </>
+  );
+}
+
+function Timeline({ items }: { items: Entry[] }) {
+  return (
+    <ol className={styles.timeline}>
+      {items.map((e) => (
+        <li key={`${e.title}-${e.org}`} className={`${styles.step} reveal`}>
+          <span className={`mono ${styles.when}`}>{e.period}</span>
+          <div className={styles.stepBody}>
+            <h4 className={styles.stepTitle}>
+              {e.title}
+              {e.kind && <span className={styles.kind}>{e.kind}</span>}
+            </h4>
+            <p className={styles.org}>{e.org}</p>
+            {e.details && <p className={styles.details}>{e.details}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -35,95 +58,132 @@ export default function Home() {
 
   return (
     <div className={`container ${styles.page}`}>
-      {/* Présentation */}
+      {/* Qui je suis */}
       <section className={styles.hero} aria-labelledby="titre">
-        <p className="mono">{profile.role}</p>
-        <h1 id="titre" className={styles.title}>
-          Salut, moi c&apos;est <span>{profile.firstName}</span>.
+        <h1 id="titre" className={styles.name}>
+          <AnimatedName name={profile.name} />
         </h1>
+        <p className={styles.role}>{profile.role} · Efrei Paris</p>
         <p className={styles.lead}>
           {profile.intro} <span>{profile.introMore}</span>
         </p>
+        <div className={styles.actions}>
+          <a href="#contact" className={styles.primary}>
+            Me contacter
+          </a>
+          <a href={profile.links.cv} target="_blank" rel="noreferrer" className={styles.secondary}>
+            Mon CV <Arrow dir="out" />
+          </a>
+        </div>
       </section>
 
-      {/* Projets */}
-      <section id="projets" className={styles.section} aria-labelledby="titre-projets">
-        <div className="section-head mono">
-          <h2 id="titre-projets" className={styles.sectionTitle}>
-            Projets
+      {/* Ce que je peux faire pour vous */}
+      <section id="services" className={styles.section} aria-labelledby="titre-services">
+        <header className={styles.head}>
+          <h2 id="titre-services" className={`${styles.h2} reveal`}>
+            Ce que je peux faire pour vous
           </h2>
-        </div>
+          <p className={`${styles.intro} reveal`}>
+            En parallèle de mes études, je réalise des projets en mon nom pour des clients.
+          </p>
+        </header>
+        <ul className={styles.services}>
+          {profile.services.map((s) => (
+            <li key={s.title} className={`${styles.service} reveal`}>
+              <h3 className={styles.serviceTitle}>{s.title}</h3>
+              <p className={styles.serviceText}>{s.description}</p>
+              <p className={styles.proof}>
+                <span className={styles.label}>Déjà fait</span> {s.proof}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className={`${styles.quote} reveal`}>
+          Un projet en tête ?{" "}
+          <a href={quoteHref} className={styles.quoteLink}>
+            Demander un devis <Arrow className={styles.nudge} />
+          </a>
+        </p>
+      </section>
+
+      {/* Réalisations */}
+      <section id="realisations" className={styles.section} aria-labelledby="titre-realisations">
+        <header className={styles.head}>
+          <h2 id="titre-realisations" className={`${styles.h2} reveal`}>
+            Réalisations
+          </h2>
+        </header>
 
         {featuredProjects.map((p) => (
-          <article key={p.slug} className={styles.featured} aria-labelledby={`projet-${p.slug}`}>
-            <div className={styles.featuredHead}>
-              <p className="mono">
-                {[p.context, p.year].filter(Boolean).join(" · ")}
-              </p>
-              <h3 id={`projet-${p.slug}`} className={styles.featuredTitle}>
-                <Link href={`/projets/${p.slug}/`}>{p.title}</Link>
-              </h3>
-              <p className={styles.featuredLead}>{p.summary}</p>
+          <Link key={p.slug} href={`/projets/${p.slug}/`} className={`${styles.feature} reveal`}>
+            <div className={styles.featureText}>
+              <h3 className={styles.featureTitle}>{p.title}</h3>
+              <p className="mono">{[p.context, p.year].filter(Boolean).join(" · ")}</p>
+              <p className={styles.featureLead}>{p.summary}</p>
+              <span className={styles.more}>
+                Lire l&apos;étude de cas <Arrow className={styles.nudge} />
+              </span>
             </div>
-            {p.diagram === "ocpp" && <OcppDiagram caption={false} />}
-            <div className={styles.featuredFoot}>
-              <p className={styles.featuredTech}>{p.tech.join(" · ")}</p>
-              <Link href={`/projets/${p.slug}/`} className={styles.caseLink}>
-                Lire l&apos;étude de cas <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </article>
+            {p.diagram === "ocpp" && (
+              <div className={styles.featureArt}>
+                <OcppDiagram caption={false} />
+              </div>
+            )}
+          </Link>
         ))}
 
-        <div className={styles.group}>
-          <h3 className={styles.groupTitle}>Autres travaux</h3>
-          <ul>
-            {otherProjects.map((p) => (
-              <li key={p.slug} className={styles.entry}>
-                <span className={`mono ${styles.period}`}>{p.category}</span>
-                <div className={styles.entryBody}>
-                  <p className={styles.entryTitle}>{p.title}</p>
-                  <p className={styles.org}>{p.summary}</p>
-                  {p.description[0] && <p className={styles.details}>{p.description[0]}</p>}
-                </div>
-                <span className={styles.entryTech}>{p.tech.join(", ")}</span>
-              </li>
-            ))}
-          </ul>
-          <p className={styles.moreOnGithub}>
-            D&apos;autres projets perso, en Rust, Node et TypeScript, sont sur{" "}
-            <a href={profile.links.github} target="_blank" rel="noreferrer">
-              mon GitHub ↗
-            </a>
-          </p>
-        </div>
+        <ul className={styles.works}>
+          {otherProjects.map((p) => (
+            <li key={p.slug} className={`${styles.work} reveal`}>
+              <span className={`${styles.label} ${styles.category}`}>{p.category}</span>
+              <div>
+                <h3 className={styles.workTitle}>{p.title}</h3>
+                <p className={styles.org}>{p.summary}</p>
+                {p.description[0] && <p className={styles.details}>{p.description[0]}</p>}
+              </div>
+              {p.tech.length > 0 && <span className={`mono ${styles.workTech}`}>{p.tech.join(" · ")}</span>}
+            </li>
+          ))}
+        </ul>
+        <p className={`${styles.github} reveal`}>
+          D&apos;autres projets perso, en Rust, Node et TypeScript, sont sur{" "}
+          <a href={profile.links.github} target="_blank" rel="noreferrer" className="link">
+            mon GitHub <Arrow dir="out" />
+          </a>
+        </p>
       </section>
 
       {/* Parcours */}
       <section id="parcours" className={styles.section} aria-labelledby="titre-parcours">
-        <div className="section-head mono">
-          <h2 id="titre-parcours" className={styles.sectionTitle}>
+        <header className={styles.head}>
+          <h2 id="titre-parcours" className={`${styles.h2} reveal`}>
             Parcours
           </h2>
-          <span>Du plus récent au plus ancien</span>
+        </header>
+        <div className={styles.parcours}>
+          <div>
+            <h3 className={styles.h3}>Expérience</h3>
+            <Timeline items={profile.experience} />
+          </div>
+          <div>
+            <h3 className={styles.h3}>Formation</h3>
+            <Timeline items={profile.education} />
+          </div>
         </div>
-        <EntryGroup title="Expérience" items={profile.experience} />
-        <EntryGroup title="Formation" items={profile.education} />
       </section>
 
       {/* À propos */}
       <section id="a-propos" className={styles.section} aria-labelledby="titre-apropos">
-        <div className="section-head mono">
-          <h2 id="titre-apropos" className={styles.sectionTitle}>
+        <header className={styles.head}>
+          <h2 id="titre-apropos" className={`${styles.h2} reveal`}>
             À propos
           </h2>
-          <span>Stack · Langues · Loisirs</span>
-        </div>
-        <p className={styles.aboutText}>{profile.about}</p>
+          <p className={`${styles.about} reveal`}>{profile.about}</p>
+        </header>
         <dl className={styles.facts}>
           {facts.map((f) => (
-            <div key={f.label} className={styles.fact}>
-              <dt className="mono">{f.label}</dt>
+            <div key={f.label} className={`${styles.fact} reveal`}>
+              <dt className={styles.label}>{f.label}</dt>
               <dd>{f.value}</dd>
             </div>
           ))}
@@ -131,39 +191,38 @@ export default function Home() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className={styles.section} aria-labelledby="titre-contact">
-        <div className="section-head mono">
-          <h2 id="titre-contact" className={styles.sectionTitle}>
-            Contact
-          </h2>
-          <span>E-mail · LinkedIn</span>
-        </div>
-        <div className={styles.contact}>
-          <p className={styles.contactLead}>Une alternance, un stage, un projet ou juste une question ? Écris-moi.</p>
+      <section id="contact" className={`${styles.section} ${styles.contact}`} aria-labelledby="titre-contact">
+        <h2 id="titre-contact" className={`${styles.h2} reveal`}>
+          Écrivez-moi
+        </h2>
+        <p className={`${styles.intro} reveal`}>
+          Une alternance, un stage, un projet pour votre activité ou juste une question : parlons-en.
+        </p>
+        <div className="reveal">
           <CopyEmail email={profile.email} />
-          <ul className={styles.links}>
-            <li>
-              <a href={profile.links.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn ↗
-              </a>
-            </li>
-            <li>
-              <a href={profile.links.github} target="_blank" rel="noreferrer">
-                GitHub ↗
-              </a>
-            </li>
-            <li>
-              <a href={profile.links.leetcode} target="_blank" rel="noreferrer">
-                LeetCode ↗
-              </a>
-            </li>
-            <li>
-              <a href={profile.links.cv} target="_blank" rel="noreferrer">
-                CV (PDF) ↗
-              </a>
-            </li>
-          </ul>
         </div>
+        <ul className={`${styles.links} reveal`}>
+          <li>
+            <a href={profile.links.cv} target="_blank" rel="noreferrer" className="link">
+              CV (PDF) <Arrow dir="out" />
+            </a>
+          </li>
+          <li>
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="link">
+              LinkedIn <Arrow dir="out" />
+            </a>
+          </li>
+          <li>
+            <a href={profile.links.github} target="_blank" rel="noreferrer" className="link">
+              GitHub <Arrow dir="out" />
+            </a>
+          </li>
+          <li>
+            <a href={profile.links.leetcode} target="_blank" rel="noreferrer" className="link">
+              LeetCode <Arrow dir="out" />
+            </a>
+          </li>
+        </ul>
       </section>
     </div>
   );

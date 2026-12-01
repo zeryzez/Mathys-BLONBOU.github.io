@@ -1,0 +1,50 @@
+.backdrop {
+  --mx: 30vw;
+  --my: 22vh;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg);
+}
+
+/* Grille de points : visible seulement autour du halo, et très faiblement ailleurs */
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at center, var(--dot) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.18) 60%, rgba(0, 0, 0, 0.18) 100%);
+  mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.18) 60%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+/* Halo chaud sous le pointeur */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(520px circle at var(--mx) var(--my), var(--spot), transparent 70%);
+  opacity: 0.9;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+/* Grain fin, très discret, sur tout le fond */
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  /* Bruit blanc dont l'opacité suit la turbulence : de fines mouchetures, pas un aplat */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* En thème clair, les mouchetures passent en sombre */
+:global(:root[data-theme="light"]) .grain {
+  filter: invert(1);
+  opacity: 0.05;
+}
+
+/* Avant le premier mouvement, ou sans pointeur fin : halo posé en haut à gauche */
+.backdrop:not([data-live])::after {
+  opacity: 0.7;
+}

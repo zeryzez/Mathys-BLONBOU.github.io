@@ -7,6 +7,9 @@
 }
 
 .back {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
   text-decoration: none;
   width: fit-content;
   transition: color 0.2s;
@@ -106,9 +109,15 @@
   font-size: 16px;
 }
 
-.highlights li::before {
-  content: "→";
+.bullet {
   color: var(--accent);
+  margin-top: 0.35em;
+}
+
+.pagerLabel {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .facts {

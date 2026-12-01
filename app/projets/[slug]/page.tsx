@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Arrow from "@/components/Arrow";
 import ProjectVideo from "@/components/ProjectVideo";
 import OcppDiagram from "@/components/OcppDiagram";
 import { getProject, projectPages as projects } from "@/data/projects";
@@ -37,15 +38,15 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className={`container ${styles.page}`}>
-      <Link href="/#projets" className={`mono ${styles.back}`}>
-        ← Tous les projets
+      <Link href="/#realisations" className={styles.back}>
+        <Arrow dir="left" /> Toutes les réalisations
       </Link>
 
       <header className={styles.head}>
+        <h1 className={styles.title}>{project.title}</h1>
         <p className="mono">
           {[project.year, project.category, project.context].filter(Boolean).join(" · ")}
         </p>
-        <h1 className={styles.title}>{project.title}</h1>
         <p className={styles.lead}>{project.summary}</p>
       </header>
 
@@ -81,7 +82,10 @@ export default async function ProjectPage({ params }: Props) {
           {project.highlights && (
             <ul className={styles.highlights}>
               {project.highlights.map((h) => (
-                <li key={h}>{h}</li>
+                <li key={h}>
+                  <Arrow className={styles.bullet} />
+                  {h}
+                </li>
               ))}
             </ul>
           )}
@@ -107,12 +111,12 @@ export default async function ProjectPage({ params }: Props) {
               <dd className={styles.links}>
                 {project.demo && (
                   <a href={project.demo} target="_blank" rel="noreferrer">
-                    Voir le site ↗
+                    Voir le site <Arrow dir="out" />
                   </a>
                 )}
                 {project.github && (
                   <a href={project.github} target="_blank" rel="noreferrer">
-                    Code source ↗
+                    Code source <Arrow dir="out" />
                   </a>
                 )}
               </dd>
@@ -125,7 +129,7 @@ export default async function ProjectPage({ params }: Props) {
         <nav className={styles.pager} aria-label="Autres projets">
           {prev ? (
             <Link href={`/projets/${prev.slug}/`}>
-              <span className="mono">← Précédent</span>
+              <span className={styles.pagerLabel}><Arrow dir="left" /> Précédent</span>
               <span>{prev.title}</span>
             </Link>
           ) : (
@@ -133,7 +137,7 @@ export default async function ProjectPage({ params }: Props) {
           )}
           {next && (
             <Link href={`/projets/${next.slug}/`} className={styles.nextLink}>
-              <span className="mono">Suivant →</span>
+              <span className={styles.pagerLabel}>Suivant <Arrow /></span>
               <span>{next.title}</span>
             </Link>
           )}

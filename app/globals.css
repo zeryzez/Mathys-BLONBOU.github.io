@@ -1,28 +1,36 @@
-/* Palette automne : noir chaud par défaut, version claire « papier » en option.
-   Accent rouge brique. Variante ambre : --accent #e3a34e (sombre) / #9c6212 (clair). */
+/* Thème sombre « noir chaud » et thème clair « papier ».
+   Sans choix mémorisé, le thème suit la préférence du système (script dans layout.tsx).
+   L'accent brique est réservé aux actions, au focus et aux états actifs. */
 :root {
-  --bg: #131110;
-  --surface: #1c1917;
-  --fg: #f0e9e1;
-  --muted: #a39689;
-  --line: #2c2724;
-  --accent: #e0614a;
-  --shadow: rgba(0, 0, 0, 0.45);
-  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --page: 1120px;
+  --bg: #100e0d;
+  --surface: #181513;
+  --fg: #f2ece5;
+  --muted: #a0958a;
+  --faint: #6c625a;
+  --line: #2a2522;
+  --accent: #e8674b;
+  --accent-fg: #160d09;
+  --dot: rgba(242, 236, 229, 0.11);
+  --spot: rgba(232, 103, 75, 0.13);
+  --font-sans: var(--font-text), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --page: 1080px;
   --gutter: clamp(20px, 5vw, 56px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg: #f6f1eb;
-  --surface: #eee6dd;
-  --fg: #221a15;
-  --muted: #74655a;
-  --line: #e2d8cd;
-  --accent: #b23b27;
-  --shadow: rgba(60, 35, 15, 0.18);
+  --bg: #f7f3ee;
+  --surface: #efe9e2;
+  --fg: #1f1915;
+  --muted: #6b5f55;
+  --faint: #9c8f84;
+  --line: #e2d9cf;
+  --accent: #b8432c;
+  --accent-fg: #fff8f4;
+  --dot: rgba(31, 25, 21, 0.13);
+  --spot: rgba(184, 67, 44, 0.1);
   color-scheme: light;
 }
 
@@ -34,18 +42,19 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
   -webkit-text-size-adjust: 100%;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.3s, color 0.3s;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -54,11 +63,13 @@ h3,
 h4,
 p,
 ul,
+ol,
 figure {
   margin: 0;
 }
 
-ul {
+ul,
+ol {
   padding: 0;
   list-style: none;
 }
@@ -68,7 +79,8 @@ a {
 }
 
 img,
-video {
+video,
+svg {
   display: block;
   max-width: 100%;
 }
@@ -81,12 +93,28 @@ button {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--accent-fg);
+}
+
+/* Barre de défilement discrète, dans les couleurs du thème */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 10px;
+  border: 3px solid var(--bg);
 }
 
 .container {
@@ -100,8 +128,9 @@ button {
 .mono {
   font-family: var(--font-mono);
   font-size: 12.5px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .sr-only {
@@ -122,9 +151,9 @@ button {
   top: -48px;
   z-index: 100;
   background: var(--accent);
-  color: var(--bg);
+  color: var(--accent-fg);
   padding: 8px 14px;
-  border-radius: 4px;
+  border-radius: 6px;
   text-decoration: none;
   font-weight: 500;
 }
@@ -133,13 +162,57 @@ button {
   top: 16px;
 }
 
-/* En-tête de section : libellé mono + filet plein, utilisé partout */
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--fg);
+/* Lien souligné du site : filet fin qui prend la couleur d'accent au survol */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+/* Apparition au défilement : le contenu est visible par défaut,
+   l'animation ne s'applique que si le navigateur gère les animations liées au scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Changement de thème : révélation circulaire depuis le bouton (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-static] *,
+html[data-static] *::before,
+html[data-static] *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,37 +1,104 @@
+/* Rythme vertical : grand espace entre sections, serré à l'intérieur des groupes. */
 .page {
   display: flex;
   flex-direction: column;
-  gap: clamp(72px, 11vw, 136px);
-  padding-top: clamp(32px, 6vw, 72px);
-  padding-bottom: 48px;
+  gap: clamp(96px, 14vw, 168px);
+  padding-top: clamp(56px, 11vh, 120px);
+  padding-bottom: 64px;
 }
 
-/* ---------- Présentation : texte centré ---------- */
+/* ---------- Qui je suis ---------- */
 .hero {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 22px;
+  gap: 20px;
+  min-height: min(68vh, 620px);
+  justify-content: center;
 }
 
-.title {
-  font-size: clamp(42px, 8vw, 92px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+.name {
+  font-size: clamp(52px, 9.4vw, 96px);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.nameLetters {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.24em;
+}
+
+.word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+}
+
+/* Unique animation d'arrivée : les lettres montent d'un flou léger, une à une. */
+@media (prefers-reduced-motion: no-preference) {
+  .letter {
+    animation: rise 0.9s var(--ease-out) both;
+    animation-delay: calc(80ms + var(--i) * 28ms);
+  }
+
+  .role,
+  .lead,
+  .actions {
+    animation: fade 0.9s var(--ease-out) both;
+  }
+
+  .role {
+    animation-delay: 420ms;
+  }
+
+  .lead {
+    animation-delay: 500ms;
+  }
+
+  .actions {
+    animation-delay: 580ms;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.role {
+  font-size: clamp(17px, 1.8vw, 20px);
   font-weight: 500;
-  text-wrap: balance;
-}
-
-.title span {
-  color: var(--accent);
+  color: var(--muted);
+  margin-top: 8px;
 }
 
 .lead {
-  font-size: clamp(18px, 2.1vw, 22px);
+  font-size: clamp(18px, 2vw, 22px);
   line-height: 1.5;
   max-width: 34em;
-  letter-spacing: -0.005em;
   text-wrap: pretty;
 }
 
@@ -39,225 +106,412 @@
   color: var(--muted);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+}
+
+.secondary {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+.secondary:hover {
+  border-color: var(--fg);
+}
+
+.primary:active,
+.secondary:active {
+  transform: scale(0.97);
+}
+
 /* ---------- Sections ---------- */
 .section {
   display: flex;
   flex-direction: column;
-  scroll-margin-top: 80px;
+  gap: 40px;
 }
 
-.sectionTitle {
-  font: inherit;
-  color: inherit;
-}
-
-/* Sous-titre de groupe (Expérience, Formation…) : une seule colonne, lecture de haut en bas */
-.group {
-  display: flex;
-  flex-direction: column;
-  padding-top: 36px;
-}
-
-.groupTitle {
-  font-size: clamp(20px, 2.4vw, 26px);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  padding-bottom: 10px;
-}
-
-/* ---------- Parcours : une rangée par expérience, comme la liste des projets ---------- */
-.entry {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) auto;
-  gap: 6px 24px;
-  align-items: baseline;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-}
-
-.entry:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.period {
-  font-variant-numeric: tabular-nums;
-}
-
-.entryBody {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.entryTitle {
-  font-size: clamp(17px, 2vw, 20px);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.org {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.details {
-  font-size: 15px;
-  margin-top: 6px;
-  max-width: 60ch;
-}
-
-.kind {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-/* ---------- Projets : un projet en vedette, puis les autres travaux en rangées ---------- */
-.featured {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(28px, 4vw, 44px);
-  padding: 36px 0 clamp(40px, 6vw, 64px);
-  border-bottom: 1px solid var(--line);
-}
-
-.featuredHead {
+.head {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.featuredTitle {
-  font-size: clamp(30px, 5vw, 56px);
-  line-height: 1.02;
+.h2 {
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.05;
   letter-spacing: -0.035em;
-  font-weight: 500;
+  font-weight: 600;
   text-wrap: balance;
-  max-width: 16em;
 }
 
-.featuredTitle a {
-  text-decoration: none;
-  transition: color 0.2s;
+.h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  padding-bottom: 16px;
 }
 
-.featuredTitle a:hover {
-  color: var(--accent);
+/* Libellé discret, en sans : la mono est réservée aux dates et aux données */
+.label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
-.featuredLead {
-  font-size: clamp(18px, 2.1vw, 22px);
-  line-height: 1.5;
+.intro {
+  font-size: clamp(17px, 1.8vw, 19px);
   color: var(--muted);
   max-width: 36em;
   text-wrap: pretty;
 }
 
-.featuredFoot {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-}
-
-.featuredTech {
+.org {
   color: var(--muted);
   font-size: 15px;
+  text-wrap: pretty;
 }
 
-.caseLink {
-  font-size: 17px;
+.details {
+  font-size: 15.5px;
+  margin-top: 8px;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+/* ---------- Services : trois colonnes séparées par des filets ---------- */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.service {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 28px 32px 0;
+}
+
+.service + .service {
+  padding-left: 28px;
+  border-left: 1px solid var(--line);
+}
+
+/* Filet d'accent qui se trace au survol, en haut de la colonne */
+.service::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.service:hover::before {
+  transform: scaleX(1);
+}
+
+.serviceTitle {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.serviceText {
+  text-wrap: pretty;
+}
+
+.proof {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 14.5px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.proof .label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.quote {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.quoteLink {
+  color: var(--fg);
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 1.5px;
-  text-underline-offset: 6px;
+  text-underline-offset: 5px;
   transition: color 0.2s;
 }
 
-.caseLink span {
-  display: inline-block;
-  transition: transform 0.2s;
+.nudge {
+  transition: transform 0.3s var(--ease-out);
 }
 
-.caseLink:hover {
+.quoteLink:hover {
   color: var(--accent);
 }
 
-.caseLink:hover span {
+.quoteLink:hover .nudge {
   transform: translateX(4px);
 }
 
-.entryTech {
-  font-size: 13.5px;
+/* ---------- Réalisations ---------- */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 44px) 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.feature:hover .featureTitle {
+  color: var(--accent);
+}
+
+.featureText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.featureTitle {
+  transition: color 0.25s;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.featureLead {
   color: var(--muted);
+  text-wrap: pretty;
+}
+
+.more {
+  margin-top: 6px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.feature:hover .nudge {
+  transform: translateX(4px);
+}
+
+.featureArt {
+  max-width: 460px;
+  justify-self: end;
+  width: 100%;
+}
+
+.works {
+  border-top: 1px solid var(--line);
+}
+
+.category {
+  padding-top: 3px;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 6px 24px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.workTitle {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.workTech {
   white-space: nowrap;
 }
 
-.moreOnGithub {
-  padding-top: 20px;
+.github {
   color: var(--muted);
   font-size: 15px;
 }
 
-.moreOnGithub a {
+.github a {
   color: var(--fg);
-  text-decoration-color: var(--line);
-  text-underline-offset: 4px;
-  transition: color 0.2s, text-decoration-color 0.2s;
 }
 
-.moreOnGithub a:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+/* ---------- Parcours : un rail qui se remplit au défilement ---------- */
+.parcours {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
 }
 
-/* ---------- À propos : un texte, puis des rangées libellé → valeur ---------- */
-.aboutText {
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-left: 26px;
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+
+.timeline::after {
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(1);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline::after {
+      animation: fill linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 60%;
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  z-index: 1;
+}
+
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stepTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.kind {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.when {
+  color: var(--muted);
+}
+
+/* ---------- À propos ---------- */
+.about {
   font-size: clamp(18px, 2vw, 21px);
   line-height: 1.55;
-  max-width: 40em;
-  padding-top: 28px;
-  padding-bottom: 12px;
+  max-width: 36em;
+  text-wrap: pretty;
 }
 
 .facts {
   margin: 0;
-  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
 
 .fact {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 180px minmax(0, 1fr);
   gap: 6px 24px;
   align-items: baseline;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
-
-.fact:last-child {
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .fact dd {
   margin: 0;
-  font-size: 16px;
+  text-wrap: pretty;
 }
 
 /* ---------- Contact ---------- */
 .contact {
-  display: flex;
-  flex-direction: column;
   gap: 24px;
-  padding-top: 28px;
-}
-
-.contactLead {
-  color: var(--muted);
-  font-size: 18px;
+  padding-top: 8px;
 }
 
 .links {
@@ -267,43 +521,57 @@
   font-size: 15px;
 }
 
-.links a {
-  text-decoration: none;
-  transition: color 0.2s;
+/* ---------- Tablette et mobile ---------- */
+@media (max-width: 900px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .service,
+  .service + .service {
+    padding: 24px 0;
+    border-left: 0;
+  }
+
+  .service + .service {
+    border-top: 1px solid var(--line);
+  }
+
+  .feature,
+  .parcours {
+    grid-template-columns: 1fr;
+  }
+
+  .featureArt {
+    justify-self: start;
+  }
 }
 
-.links a:hover {
-  color: var(--accent);
-}
+@media (max-width: 640px) {
+  .hero {
+    min-height: auto;
+  }
 
-/* ---------- Mobile : les rangées passent sur une colonne, toujours de haut en bas ---------- */
-@media (max-width: 680px) {
-  .entry,
+  .work,
   .fact {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .entry .period,
-  .fact dt {
-    grid-column: 1 / -1;
+  /* La catégorie passe après le titre : jamais d'étiquette au-dessus d'un titre */
+  .work > div {
+    order: 1;
   }
 
-  .entry .kind,
-  .entry .entryTech {
-    grid-column: 2;
-    grid-row: 1;
+  .work .category {
+    order: 2;
+    padding-top: 0;
   }
 
-  .entry .period {
-    grid-column: 1;
-    grid-row: 1;
+  .work .workTech {
+    order: 3;
   }
 
-  .entryBody {
-    grid-column: 1 / -1;
-  }
-
-  .fact dd {
-    grid-column: 1 / -1;
+  .workTech {
+    white-space: normal;
   }
 }

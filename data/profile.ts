@@ -10,6 +10,13 @@ export type Entry = {
   tech?: string[];
 };
 
+export type Service = {
+  title: string;
+  description: string;
+  /** Une preuve réelle tirée du parcours, jamais inventée. */
+  proof: string;
+};
+
 export const profile = {
   name: "Mathys Blonbou",
   firstName: "Mathys",
@@ -68,6 +75,27 @@ export const profile = {
     { period: "2023 – 2026", title: "BUT Informatique, diplômé", org: "IUT Nancy-Charlemagne" },
     { period: "2022", title: "Bac général mention Assez Bien, spé. Maths et NSI", org: "Lycée Camille Claudel, Palaiseau" },
   ] satisfies Entry[],
+  // Les services réellement proposés aux clients (activité en nom propre).
+  services: [
+    {
+      title: "Sites vitrines",
+      description:
+        "Un site clair, rapide et facile à mettre à jour pour présenter votre activité et être contacté. Pour les artisans, commerces et indépendants.",
+      proof: "Ce site : Next.js, export statique, accessible au clavier.",
+    },
+    {
+      title: "Applications web sur mesure",
+      description:
+        "Outils internes, tableaux de bord, applications métier et API, construits autour de votre façon de travailler.",
+      proof: "API REST et GraphQL, Vue.js, Node.js, Rust en alternance chez Technocity.",
+    },
+    {
+      title: "Automatisation & données",
+      description:
+        "Scripts, extraction et migration de données, liaisons entre vos logiciels : moins de tâches répétitives, des données fiables.",
+      proof: "Scripts SQL Oracle qui automatisent les exports d'un ERP, en stage chez SIKOA.",
+    },
+  ] satisfies Service[],
   interests: ["Jeux vidéo", "Musique", "Cinéma", "Football", "Cuisine"],
 };
 

@@ -17,9 +17,13 @@ Most visitors arrive from a link in an email Mathys sent them (outreach for alte
 
 ## Product Purpose
 
-Mathys Blonbou's personal portfolio: show who he is, what he has built, and what he can do. Success means a reader who opened the link from his email comes away convinced enough to reply, open the CV, or look at his GitHub.
+Mathys Blonbou's single showcase: it sells **him** to recruiters (alternance, internships) **and** his IT-solutions activity to clients. There is no separate business site; this is it. Success means a reader who opened the link from his email comes away convinced enough to reply, open the CV, or ask for a quote.
 
-It serves three kinds of opportunity at once: work-study (alternance), internships and freelance development. None of them is the headline: the site does **not** need a prominent "looking for an alternance/internship" status. It is a calling card, not a job ad.
+Reading order is fixed by the owner: **who he is first, then his services**. No "looking for an alternance/internship" banner: it is a calling card, not a job ad.
+
+Services actually sold (show only these): showcase websites for local professionals (artisans, shops, independents), custom web applications (internal tools, dashboards, business apps, APIs), automation and data (scripts, data extraction/migration, SQL, integrations between software). He works under his own name; no separate brand.
+
+All existing content stays (experience, education, stack, languages, interests): improvement means choosing emphasis and presenting it well, not cutting.
 
 ## Positioning
 
@@ -43,6 +47,7 @@ A developer and engineering student (BUT Informatique IUT Nancy-Charlemagne, now
 ## Brand Commitments
 
 - Name: Mathys Blonbou. Voice: first person, plain, sincere French ("C'est le jeu vidéo qui m'a amené à l'informatique"), no corporate buzzwords.
+- Visual stance (owner's standing preference, Dec 2026): simple and efficient in appearance; the added value lives in small details (scroll effects, a refined background, micro-interactions) that make a visitor think "nice". Eccentric themed worlds (workshop, metro map, trading cards, hand-drawn zine) were explicitly rejected. Craft bar: linear.app, rauno.me, emilkowal.ski.
 - Contact: blonboumathys.contact@gmail.com, GitHub zeryzez, LinkedIn, LeetCode, CV at `/cv.pdf`.
 
 ## Evidence on Hand
@@ -51,6 +56,10 @@ A developer and engineering student (BUT Informatique IUT Nancy-Charlemagne, now
 - Experience, education, stack, languages and interests in `data/profile.ts`.
 - Project texts in `data/projects.ts`.
 - **No images, screenshots or videos** exist for any project (`public/` holds only the CV). Do not fabricate screenshots, metrics, clients, testimonials or results. Diagrams of the OCPP principle are allowed.
+
+## Anti-references
+
+Confirmed by the owner: not corporate (cold agency site, consulting promises), not gadget (animations everywhere that slow or tire), not dev cliché (terminal, scrolling code, neon on black). He wants a memorable experience on arrival, graphically and in UX, with purposeful motion.
 
 ## Product Principles
 

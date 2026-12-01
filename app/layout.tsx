@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import Backdrop from "@/components/Backdrop";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { profile, siteUrl } from "@/data/profile";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const text = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-text", display: "swap" });
+const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap", weight: ["400", "500"] });
 
-const description = `${profile.firstName}, ${profile.role.toLowerCase()} à ${profile.city}. Projets, parcours et contact.`;
+const description = `${profile.firstName}, ${profile.role.toLowerCase()}. Sites vitrines, applications web sur mesure, automatisation et données. Projets, parcours et contact.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -28,17 +29,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#131110" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f1eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#100e0d" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f3ee" },
   ],
 };
 
-// Applique le thème mémorisé avant le premier affichage, pour éviter un flash.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+// Avant le premier affichage : thème mémorisé, sinon celui du système. Évite un flash.
+// `?static` dans l'URL coupe les animations (captures d'écran, impression).
+const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;if(/[?&]static/.test(location.search))document.documentElement.dataset.static=""}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${text.variable} ${code.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -46,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#contenu">
           Aller au contenu
         </a>
+        <Backdrop />
         <Header />
         <main id="contenu">{children}</main>
         <Footer />

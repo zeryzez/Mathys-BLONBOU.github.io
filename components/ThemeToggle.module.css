@@ -1,17 +1,46 @@
 .toggle {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
 }
 
 .toggle:hover {
   color: var(--accent);
   border-color: var(--accent);
+}
+
+.toggle:active {
+  transform: scale(0.92);
+}
+
+/* Soleil en thème sombre (pour passer au clair), lune en thème clair : morphing doux */
+.core,
+.bite,
+.rays {
+  transition: transform 0.5s var(--ease-out), opacity 0.35s, r 0.5s var(--ease-out);
+  transform-origin: 12px 12px;
+}
+
+.icon[data-theme="dark"] .bite {
+  transform: translate(0, 0);
+}
+
+.icon[data-theme="light"] .bite {
+  transform: translate(-9px, 4px);
+}
+
+.icon[data-theme="light"] .core {
+  r: 8px;
+}
+
+.icon[data-theme="light"] .rays {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.6);
 }
