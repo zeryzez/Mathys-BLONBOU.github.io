@@ -19,8 +19,26 @@ export type Project = {
   demo?: string;
 };
 
-// TODO: compléter avec les projets d'alternance / de stage / d'école d'ingé.
 export const projects: Project[] = [
+  {
+    slug: "proxy-ocpp",
+    title: "Proxy OCPP de répartition de puissance",
+    year: 2026,
+    summary: "Répartir la puissance entre des bornes de recharge pour véhicules électriques, en Rust.",
+    description: [
+      "Projet mené pendant mon alternance chez Technocity, qui développe des bornes de recharge pour véhicules électriques et des solutions de gestion de stationnement.",
+      "Le logiciel est un proxy pour le protocole OCPP, placé entre les bornes et leur supervision. Il intercepte et injecte des trames pour piloter en direct la puissance délivrée par chaque borne, selon leur utilisation et la puissance disponible en amont.",
+    ],
+    highlights: [
+      "Protocole OCPP entre bornes et supervision",
+      "Répartition dynamique de la puissance disponible",
+      "Développé en Rust",
+    ],
+    category: "Application",
+    context: "Alternance",
+    status: "Terminé",
+    tech: ["Rust", "OCPP"],
+  },
   {
     slug: "mail-tracker",
     title: "Mail Tracker",
@@ -62,17 +80,19 @@ export const projects: Project[] = [
     tech: ["Rust", "crate image", "HTML / JS"],
     github: "https://github.com/zeryzez/img-format-converter",
   },
-  // TODO: compléter Footer League (description, année, technos, liens).
+  // TODO: compléter Fwitter League (rôle de Mathys, fonctionnalités, lien public).
   {
-    slug: "footer-league",
-    title: "Footer League",
+    slug: "fwitter-league",
+    title: "Fwitter League",
     year: 2026,
-    summary: "Description à compléter.",
-    description: ["Description à compléter."],
+    summary: "Le site de nos tournois League of Legends entre amis.",
+    description: [
+      "Un site pour organiser les tournois League of Legends que nous montons entre amis, développé à plusieurs.",
+    ],
     category: "Web",
     context: "Projet perso",
     status: "En cours",
-    tech: ["À préciser"],
+    tech: ["TypeScript"],
   },
   {
     slug: "portfolio",

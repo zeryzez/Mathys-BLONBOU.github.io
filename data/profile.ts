@@ -1,6 +1,5 @@
 // Toutes les infos personnelles affichées sur le site.
 // Modifie ce fichier pour mettre le portfolio à jour, sans toucher aux composants.
-// Les lignes marquées TODO attendent une info de Mathys.
 
 export type Entry = {
   period: string;
@@ -22,7 +21,7 @@ export const profile = {
   introMore:
     "Entre l'alternance, les stages et mes projets perso, j'aime construire des outils utiles, du front jusqu'à la base de données.",
   about:
-    "Curieux et plutôt autodidacte, je me lance des défis perso sur LeetCode et je teste volontiers un nouveau langage sur un vrai projet, comme Rust pour mon convertisseur d'images. Je n'ai pas encore choisi ma spécialité d'ingénieur : c'est justement ce que les prochaines expériences doivent m'aider à trancher.",
+    "Curieux et plutôt autodidacte, je me lance des défis perso sur LeetCode et je teste volontiers un nouveau langage sur un vrai projet, comme Rust, que j'utilise aussi bien en alternance que dans mes projets perso. Je n'ai pas encore choisi ma spécialité d'ingénieur : c'est justement ce que les prochaines expériences doivent m'aider à trancher.",
   languages: [
     { name: "Français", code: "FR", level: "natif" },
     { name: "Anglais", code: "EN", level: "B2" },
@@ -35,26 +34,26 @@ export const profile = {
   },
   stack: [
     { label: "Front", items: ["TypeScript", "Vue 3 / Pinia", "React / Next.js", "HTML / CSS"] },
-    { label: "Back", items: ["Node.js", "PHP", "GraphQL", "Java", "Rust"] },
-    { label: "Données & outils", items: ["SQL", "PostgreSQL / Supabase", "MySQL", "Oracle PL/SQL", "Git", "Vercel"] },
+    { label: "Back", items: ["Rust", "Node.js", "PHP", "GraphQL", "Java"] },
+    { label: "Données & outils", items: ["Oracle SQL / PL/SQL", "PostgreSQL / Supabase", "MySQL", "ETL", "Git", "Vercel"] },
   ],
   // Du plus récent au plus ancien.
   experience: [
-    // TODO: remplacer par l'alternance réelle (entreprise, dates, missions, technos).
     {
-      period: "À préciser",
-      title: "Développeur en alternance",
-      org: "Entreprise à préciser",
+      period: "2025 – 2026",
+      title: "Développeur Rust en alternance",
+      org: "Technocity · Essey-lès-Nancy",
       kind: "Alternance",
-      details: "Missions à compléter.",
+      details:
+        "Développement en Rust d'un proxy OCPP placé entre les bornes de recharge de véhicules électriques et leur supervision : il intercepte et injecte des trames pour répartir la puissance disponible entre les bornes selon leur utilisation. Participation aux modules logiciels d'un nouveau modèle de borne.",
     },
-    // TODO: remplacer par le(s) stage(s) réel(s).
     {
-      period: "2025",
-      title: "Stage développeur",
-      org: "Entreprise à préciser",
+      period: "Févr. – avr. 2025",
+      title: "Stage développeur SQL",
+      org: "SIKOA SA HLM · bailleur social, groupe Action Logement",
       kind: "Stage",
-      details: "Missions à compléter.",
+      details:
+        "Conception de scripts SQL Oracle pour automatiser l'extraction, la transformation et l'export des données de communication de l'ERP IKOS. Tests en pré-production, documentation technique et présentation aux équipes.",
     },
     {
       period: "2022 – 2024",
@@ -65,7 +64,6 @@ export const profile = {
     },
   ] satisfies Entry[],
   education: [
-    // TODO: confirmer l'année d'entrée et le rythme (alternance ?).
     { period: "2026 – aujourd'hui", title: "Cycle ingénieur", org: "Efrei Paris" },
     { period: "2023 – 2026", title: "BUT Informatique, diplômé", org: "IUT Nancy-Charlemagne" },
     { period: "2022", title: "Bac général mention, spé. Maths et NSI", org: "Lycée Camille Claudel, Palaiseau" },
