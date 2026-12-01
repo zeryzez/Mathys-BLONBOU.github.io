@@ -47,13 +47,13 @@ A developer and engineering student (BUT Informatique IUT Nancy-Charlemagne, now
 ## Brand Commitments
 
 - Name: Mathys Blonbou. Voice: first person, plain, sincere French ("C'est le jeu vidéo qui m'a amené à l'informatique"), no corporate buzzwords.
-- Visual stance (owner's standing preference, Dec 2026): simple and efficient in appearance; the added value lives in small details (scroll effects, a refined background, micro-interactions) that make a visitor think "nice". Eccentric themed worlds (workshop, metro map, trading cards, hand-drawn zine) were explicitly rejected. Craft bar: linear.app, rauno.me, emilkowal.ski. From his own sketch he kept: his avatar as a guide in a speech bubble, and the parcours on a globe; he wants less linearity and more scroll motion, and long content (like the OCPP project) folded until clicked.
+- Visual stance (owner's standing preference, Dec 2026): simple and efficient in appearance; the added value lives in small details (scroll effects, a refined background, micro-interactions) that make a visitor think "nice". Eccentric themed worlds (workshop, metro map, trading cards, hand-drawn zine) were explicitly rejected. Craft bar: linear.app, rauno.me, emilkowal.ski. He wants less linearity and more scroll motion, and long content (like the OCPP project) folded until clicked. The avatar and the globe were tried and removed (Dec 2026): too much complexity for what they added. Work proceeds section by section from a clean base, each effect added and validated one at a time.
 - Contact: blonboumathys.contact@gmail.com, GitHub zeryzez, LinkedIn, LeetCode, CV at `/cv.pdf`.
 
 ## Evidence on Hand
 
 - `public/cv.pdf`.
-- His own avatar: `public/avatar/mathys.glb` (rigged 3D model made by the owner in an online Mii creator), `public/avatar/mathys.webp` and `mathys-mini.webp` (renders of the same avatar from his own sketch). Use it as his personal guide, never as a brand mark.
+- His own avatar exists as a 3D model (Mii creator, kept in git history at commit 6d82644), currently not used on the site.
 - Experience, education, stack, languages and interests in `data/profile.ts`.
 - Project texts in `data/projects.ts`.
 - **No images, screenshots or videos** exist for any project (`public/` holds only the CV). Do not fabricate screenshots, metrics, clients, testimonials or results. Diagrams of the OCPP principle are allowed.

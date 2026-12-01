@@ -27,6 +27,24 @@ function Timeline({ items }: { items: Entry[] }) {
   );
 }
 
+/** Le nom, mot par mot et lettre par lettre : les lettres montent à l'arrivée et réagissent au survol. */
+function AnimatedName({ name }: { name: string }) {
+  let i = 0;
+  return (
+    <>
+      {name.split(" ").map((word) => (
+        <span key={word} className={styles.word} aria-hidden="true">
+          {[...word].map((ch) => (
+            <span key={i} className={styles.letter} style={{ "--i": i++ } as React.CSSProperties}>
+              {ch}
+            </span>
+          ))}
+        </span>
+      ))}
+    </>
+  );
+}
+
 export default function Home() {
   const facts = [
     ...profile.stack.map((s) => ({ label: s.label, value: s.items.join(", ") })),
@@ -38,18 +56,18 @@ export default function Home() {
     <div className={`container ${styles.page}`}>
       {/* Qui je suis */}
       <section className={styles.hero} aria-labelledby="titre">
-        <h1 id="titre" className={styles.name}>
-          {profile.name}
+        <h1 id="titre" className={styles.name} aria-label={profile.name}>
+          <AnimatedName name={profile.name} />
         </h1>
         <p className={styles.role}>{profile.role} · Efrei Paris</p>
         <p className={styles.lead}>
           {profile.intro} <span>{profile.introMore}</span>
         </p>
         <div className={styles.actions}>
-          <a href="#contact" className={styles.primary}>
-            Me contacter
+          <a href="#contact" className={`${styles.btn} ${styles.primary}`}>
+            Me contacter <Arrow />
           </a>
-          <a href={profile.links.cv} target="_blank" rel="noreferrer" className={styles.secondary}>
+          <a href={profile.links.cv} target="_blank" rel="noreferrer" className={`${styles.btn} ${styles.ghost}`}>
             Mon CV <Arrow dir="out" />
           </a>
         </div>

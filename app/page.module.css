@@ -11,23 +11,70 @@
 .hero {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  min-height: min(68vh, 620px);
+  gap: 22px;
+  min-height: min(70vh, 640px);
   justify-content: center;
 }
 
 .name {
-  font-size: clamp(52px, 9.4vw, 96px);
-  line-height: 0.94;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.24em;
+  font-size: clamp(54px, 9.6vw, 96px);
+  line-height: 0.96;
   letter-spacing: -0.04em;
   font-weight: 600;
+  cursor: default;
+}
+
+/* Chaque mot masque ses lettres pendant qu'elles montent */
+.word {
+  display: inline-flex;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.letter {
+  display: inline-block;
+  font-weight: 600;
+  transition: font-weight 0.35s var(--ease-out), color 0.35s;
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: calc(60ms + var(--i) * 32ms);
+}
+
+/* Au survol, la lettre s'épaissit et rougit, ses voisines suivent un peu */
+.letter:hover {
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.letter:hover + .letter,
+.letter:has(+ .letter:hover) {
+  font-weight: 750;
 }
 
 .role {
+  position: relative;
+  width: fit-content;
   font-size: clamp(17px, 1.8vw, 20px);
   font-weight: 500;
   color: var(--muted);
-  margin-top: 8px;
+  padding-bottom: 6px;
+  animation: fade 0.8s var(--ease-out) 0.55s both;
+}
+
+/* Filet d'accent qui se trace sous le rôle */
+.role::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1.5px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  animation: draw 1s var(--ease-out) 0.8s both;
 }
 
 .lead {
@@ -35,6 +82,7 @@
   line-height: 1.5;
   max-width: 34em;
   text-wrap: pretty;
+  animation: fade 0.8s var(--ease-out) 0.65s both;
 }
 
 .lead span {
@@ -45,20 +93,24 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 6px;
+  animation: fade 0.8s var(--ease-out) 0.75s both;
 }
 
-.primary,
-.secondary {
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 46px;
-  padding: 0 22px;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
   border-radius: 999px;
   font-weight: 500;
   text-decoration: none;
-  transition: transform 0.25s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.25s var(--ease-out), background-color 0.2s, border-color 0.2s;
+}
+
+.btn svg {
+  transition: transform 0.3s var(--ease-out);
 }
 
 .primary {
@@ -66,23 +118,53 @@
   color: var(--accent-fg);
 }
 
-.primary:hover {
-  transform: translateY(-1px);
-  background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+.primary:hover svg {
+  transform: translateX(4px);
 }
 
-.secondary {
+.ghost {
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 60%, transparent);
 }
 
-.secondary:hover {
+.ghost:hover {
   border-color: var(--fg);
 }
 
-.primary:active,
-.secondary:active {
+.ghost:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.btn:active {
   transform: scale(0.97);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* ---------- Sections ---------- */
