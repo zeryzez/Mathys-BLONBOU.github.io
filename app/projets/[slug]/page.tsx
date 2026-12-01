@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProjectVideo from "@/components/ProjectVideo";
-import { getProject, projects } from "@/data/projects";
+import OcppDiagram from "@/components/OcppDiagram";
+import { getProject, projectPages as projects } from "@/data/projects";
 import styles from "./project.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,9 +30,10 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject(slug);
   if (!project) notFound();
 
+  // Pager linéaire : pas de « précédent » sur le premier projet, pas de « suivant » sur le dernier.
   const index = projects.indexOf(project);
-  const prev = projects[(index - 1 + projects.length) % projects.length];
-  const next = projects[(index + 1) % projects.length];
+  const prev = index > 0 ? projects[index - 1] : undefined;
+  const next = index < projects.length - 1 ? projects[index + 1] : undefined;
 
   return (
     <article className={`container ${styles.page}`}>
@@ -41,11 +43,17 @@ export default async function ProjectPage({ params }: Props) {
 
       <header className={styles.head}>
         <p className="mono">
-          {project.year} · {project.category} · {project.context}
+          {[project.year, project.category, project.context].filter(Boolean).join(" · ")}
         </p>
         <h1 className={styles.title}>{project.title}</h1>
         <p className={styles.lead}>{project.summary}</p>
       </header>
+
+      {project.diagram === "ocpp" && (
+        <div className={styles.diagram}>
+          <OcppDiagram />
+        </div>
+      )}
 
       {(project.video || project.image) && (
         <figure className={styles.media}>
@@ -60,9 +68,16 @@ export default async function ProjectPage({ params }: Props) {
 
       <div className={styles.body}>
         <div className={styles.text}>
-          {project.description.map((para) => (
-            <p key={para}>{para}</p>
-          ))}
+          {project.sections
+            ? project.sections.map((section) => (
+                <section key={section.title} className={styles.part}>
+                  <h2 className={styles.partTitle}>{section.title}</h2>
+                  {section.body.map((para) => (
+                    <p key={para}>{para}</p>
+                  ))}
+                </section>
+              ))
+            : project.description.map((para) => <p key={para}>{para}</p>)}
           {project.highlights && (
             <ul className={styles.highlights}>
               {project.highlights.map((h) => (
@@ -73,13 +88,15 @@ export default async function ProjectPage({ params }: Props) {
         </div>
 
         <dl className={styles.facts}>
-          <div>
-            <dt className="mono">Statut</dt>
-            <dd>
-              <i className={project.status === "Terminé" ? styles.done : styles.wip} aria-hidden="true" />
-              {project.status}
-            </dd>
-          </div>
+          {project.status && (
+            <div>
+              <dt className="mono">Statut</dt>
+              <dd>
+                <i className={project.status === "Terminé" ? styles.done : styles.wip} aria-hidden="true" />
+                {project.status}
+              </dd>
+            </div>
+          )}
           <div>
             <dt className="mono">Technologies</dt>
             <dd>{project.tech.join(", ")}</dd>
@@ -104,16 +121,24 @@ export default async function ProjectPage({ params }: Props) {
         </dl>
       </div>
 
-      <nav className={styles.pager} aria-label="Autres projets">
-        <Link href={`/projets/${prev.slug}/`}>
-          <span className="mono">← Précédent</span>
-          <span>{prev.title}</span>
-        </Link>
-        <Link href={`/projets/${next.slug}/`} className={styles.nextLink}>
-          <span className="mono">Suivant →</span>
-          <span>{next.title}</span>
-        </Link>
-      </nav>
+      {(prev || next) && (
+        <nav className={styles.pager} aria-label="Autres projets">
+          {prev ? (
+            <Link href={`/projets/${prev.slug}/`}>
+              <span className="mono">← Précédent</span>
+              <span>{prev.title}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link href={`/projets/${next.slug}/`} className={styles.nextLink}>
+              <span className="mono">Suivant →</span>
+              <span>{next.title}</span>
+            </Link>
+          )}
+        </nav>
+      )}
     </article>
   );
 }

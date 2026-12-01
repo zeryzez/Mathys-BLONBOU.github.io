@@ -114,79 +114,105 @@
   white-space: nowrap;
 }
 
-/* ---------- Projets ---------- */
-.row {
-  position: relative;
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) auto;
-  gap: 24px;
-  align-items: center;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-}
-
-.rowText {
+/* ---------- Projets : un projet en vedette, puis les autres travaux en rangées ---------- */
+.featured {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  min-width: 0;
+  gap: clamp(28px, 4vw, 44px);
+  padding: 36px 0 clamp(40px, 6vw, 64px);
+  border-bottom: 1px solid var(--line);
 }
 
-.rowTitle {
-  font-size: clamp(19px, 2.4vw, 26px);
+.featuredHead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.featuredTitle {
+  font-size: clamp(30px, 5vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  text-wrap: balance;
+  max-width: 16em;
+}
+
+.featuredTitle a {
+  text-decoration: none;
   transition: color 0.2s;
 }
 
-.rowSub {
-  color: var(--muted);
-  font-size: 14.5px;
-}
-
-.arrow {
-  color: var(--muted);
-  font-size: 18px;
-  transition: transform 0.2s, color 0.2s;
-}
-
-.thumb {
-  position: absolute;
-  right: 56px;
-  top: 50%;
-  width: 240px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 3px;
-  box-shadow: 0 16px 40px var(--shadow);
-  opacity: 0;
-  transform: translateY(-50%) scale(0.96) rotate(-1deg);
-  pointer-events: none;
-  transition: opacity 0.2s, transform 0.25s;
-}
-
-.row:hover .rowTitle,
-.row:focus-visible .rowTitle {
+.featuredTitle a:hover {
   color: var(--accent);
 }
 
-.row:hover .arrow,
-.row:focus-visible .arrow {
+.featuredLead {
+  font-size: clamp(18px, 2.1vw, 22px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 36em;
+  text-wrap: pretty;
+}
+
+.featuredFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.featuredTech {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.caseLink {
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  transition: color 0.2s;
+}
+
+.caseLink span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.caseLink:hover {
   color: var(--accent);
+}
+
+.caseLink:hover span {
   transform: translateX(4px);
 }
 
-.row:hover .thumb {
-  opacity: 1;
-  transform: translateY(-50%) scale(1) rotate(-1deg);
+.entryTech {
+  font-size: 13.5px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
-@media (hover: none), (max-width: 860px) {
-  .thumb {
-    display: none;
-  }
+.moreOnGithub {
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.moreOnGithub a {
+  color: var(--fg);
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.moreOnGithub a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 /* ---------- À propos : un texte, puis des rangées libellé → valeur ---------- */
@@ -262,7 +288,8 @@
     grid-column: 1 / -1;
   }
 
-  .entry .kind {
+  .entry .kind,
+  .entry .entryTech {
     grid-column: 2;
     grid-row: 1;
   }
@@ -278,23 +305,5 @@
 
   .fact dd {
     grid-column: 1 / -1;
-  }
-
-  .row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px 16px;
-  }
-
-  .row > .mono {
-    grid-row: 1;
-  }
-
-  .rowText {
-    grid-row: 2;
-  }
-
-  .arrow {
-    grid-column: 2;
-    grid-row: 1 / span 2;
   }
 }

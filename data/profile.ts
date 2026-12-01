@@ -40,7 +40,7 @@ export const profile = {
   // Du plus récent au plus ancien.
   experience: [
     {
-      period: "2025 – 2026",
+      period: "Depuis août 2025",
       title: "Développeur Rust en alternance",
       org: "Technocity · Essey-lès-Nancy",
       kind: "Alternance",
@@ -48,9 +48,9 @@ export const profile = {
         "Développement en Rust d'un proxy OCPP placé entre les bornes de recharge de véhicules électriques et leur supervision : il intercepte et injecte des trames pour répartir la puissance disponible entre les bornes selon leur utilisation. Participation aux modules logiciels d'un nouveau modèle de borne.",
     },
     {
-      period: "Févr. – avr. 2025",
+      period: "Mars – juin 2025",
       title: "Stage développeur SQL",
-      org: "SIKOA SA HLM · bailleur social, groupe Action Logement",
+      org: "SIKOA SA HLM de la Guadeloupe · Pointe-à-Pitre",
       kind: "Stage",
       details:
         "Conception de scripts SQL Oracle pour automatiser l'extraction, la transformation et l'export des données de communication de l'ERP IKOS. Tests en pré-production, documentation technique et présentation aux équipes.",
@@ -66,7 +66,7 @@ export const profile = {
   education: [
     { period: "2026 – aujourd'hui", title: "Cycle ingénieur", org: "Efrei Paris" },
     { period: "2023 – 2026", title: "BUT Informatique, diplômé", org: "IUT Nancy-Charlemagne" },
-    { period: "2022", title: "Bac général mention, spé. Maths et NSI", org: "Lycée Camille Claudel, Palaiseau" },
+    { period: "2022", title: "Bac général mention Assez Bien, spé. Maths et NSI", org: "Lycée Camille Claudel, Palaiseau" },
   ] satisfies Entry[],
   interests: ["Jeux vidéo", "Musique", "Cinéma", "Football", "Cuisine"],
 };

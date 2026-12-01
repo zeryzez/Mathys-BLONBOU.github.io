@@ -64,7 +64,31 @@
   gap: 16px;
   font-size: 17px;
   line-height: 1.65;
-  max-width: 62ch;
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+.diagram {
+  padding: clamp(20px, 3vw, 36px) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.part + .part {
+  margin-top: 16px;
+}
+
+.partTitle {
+  font-size: clamp(20px, 2.4vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
 .highlights {

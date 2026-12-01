@@ -1,7 +1,8 @@
 import Link from "next/link";
 import CopyEmail from "@/components/CopyEmail";
 import { profile, type Entry } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { featuredProjects, otherProjects } from "@/data/projects";
+import OcppDiagram from "@/components/OcppDiagram";
 import styles from "./page.module.css";
 
 function EntryGroup({ title, items }: { title: string; items: Entry[] }) {
@@ -45,6 +46,59 @@ export default function Home() {
         </p>
       </section>
 
+      {/* Projets */}
+      <section id="projets" className={styles.section} aria-labelledby="titre-projets">
+        <div className="section-head mono">
+          <h2 id="titre-projets" className={styles.sectionTitle}>
+            Projets
+          </h2>
+        </div>
+
+        {featuredProjects.map((p) => (
+          <article key={p.slug} className={styles.featured} aria-labelledby={`projet-${p.slug}`}>
+            <div className={styles.featuredHead}>
+              <p className="mono">
+                {[p.context, p.year].filter(Boolean).join(" · ")}
+              </p>
+              <h3 id={`projet-${p.slug}`} className={styles.featuredTitle}>
+                <Link href={`/projets/${p.slug}/`}>{p.title}</Link>
+              </h3>
+              <p className={styles.featuredLead}>{p.summary}</p>
+            </div>
+            {p.diagram === "ocpp" && <OcppDiagram caption={false} />}
+            <div className={styles.featuredFoot}>
+              <p className={styles.featuredTech}>{p.tech.join(" · ")}</p>
+              <Link href={`/projets/${p.slug}/`} className={styles.caseLink}>
+                Lire l&apos;étude de cas <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </article>
+        ))}
+
+        <div className={styles.group}>
+          <h3 className={styles.groupTitle}>Autres travaux</h3>
+          <ul>
+            {otherProjects.map((p) => (
+              <li key={p.slug} className={styles.entry}>
+                <span className={`mono ${styles.period}`}>{p.category}</span>
+                <div className={styles.entryBody}>
+                  <p className={styles.entryTitle}>{p.title}</p>
+                  <p className={styles.org}>{p.summary}</p>
+                  {p.description[0] && <p className={styles.details}>{p.description[0]}</p>}
+                </div>
+                <span className={styles.entryTech}>{p.tech.join(", ")}</span>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.moreOnGithub}>
+            D&apos;autres projets perso, en Rust, Node et TypeScript, sont sur{" "}
+            <a href={profile.links.github} target="_blank" rel="noreferrer">
+              mon GitHub ↗
+            </a>
+          </p>
+        </div>
+      </section>
+
       {/* Parcours */}
       <section id="parcours" className={styles.section} aria-labelledby="titre-parcours">
         <div className="section-head mono">
@@ -55,38 +109,6 @@ export default function Home() {
         </div>
         <EntryGroup title="Expérience" items={profile.experience} />
         <EntryGroup title="Formation" items={profile.education} />
-      </section>
-
-      {/* Projets */}
-      <section id="projets" className={styles.section} aria-labelledby="titre-projets">
-        <div className="section-head mono">
-          <h2 id="titre-projets" className={styles.sectionTitle}>
-            Projets
-          </h2>
-          <span>{String(projects.length).padStart(2, "0")}</span>
-        </div>
-        <ul>
-          {projects.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/projets/${p.slug}/`} className={styles.row}>
-                <span className="mono">{p.year}</span>
-                <span className={styles.rowText}>
-                  <span className={styles.rowTitle}>{p.title}</span>
-                  <span className={styles.rowSub}>
-                    {p.summary.replace(/\.$/, "")} · {p.tech.slice(0, 3).join(", ")}
-                  </span>
-                </span>
-                <span className={styles.arrow} aria-hidden="true">
-                  →
-                </span>
-                {p.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img className={styles.thumb} src={p.image} alt="" loading="lazy" />
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* À propos */}
