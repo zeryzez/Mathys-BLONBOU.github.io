@@ -22,15 +22,15 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title: `${profile.name} · ${profile.role}`,
     description,
-    images: [{ url: "/mathys.webp", width: 900, height: 1200, alt: `Portrait de ${profile.name}` }],
+    images: [{ url: "/mathys.webp", width: 574, height: 584, alt: `Portrait de ${profile.name}` }],
   },
   twitter: { card: "summary" },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#14100d" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f0e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#131110" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f1eb" },
   ],
 };
 

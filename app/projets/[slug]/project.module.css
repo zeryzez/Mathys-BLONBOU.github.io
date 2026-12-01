@@ -67,6 +67,26 @@
   max-width: 62ch;
 }
 
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.highlights li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  font-size: 16px;
+}
+
+.highlights li::before {
+  content: "→";
+  color: var(--accent);
+}
+
 .facts {
   margin: 0;
   display: flex;

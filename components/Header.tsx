@@ -11,9 +11,9 @@ export default function Header() {
           {profile.name}
         </Link>
         <nav aria-label="Navigation principale" className={styles.nav}>
+          <Link href="/#parcours">Parcours</Link>
           <Link href="/#projets">Projets</Link>
-          <Link href="/#a-propos">À propos</Link>
-          <Link href="/#contact">Contact</Link>
+                    <Link href="/#contact">Contact</Link>
         </nav>
         <ThemeToggle />
       </div>

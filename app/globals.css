@@ -1,12 +1,12 @@
-/* Palette automne : sombre et chaude par défaut, version claire « papier » en option.
-   Pour changer l'accent, modifie seulement --accent (ex. ambre #e3a34e / #9c6212, mousse #a9ae6b / #646a2e). */
+/* Palette automne : noir chaud par défaut, version claire « papier » en option.
+   Accent rouge brique. Variante ambre : --accent #e3a34e (sombre) / #9c6212 (clair). */
 :root {
-  --bg: #14100d;
-  --surface: #1c1612;
-  --fg: #f1e6d8;
-  --muted: #a38f7b;
-  --line: #2e251e;
-  --accent: #d9733f;
+  --bg: #131110;
+  --surface: #1c1917;
+  --fg: #f0e9e1;
+  --muted: #a39689;
+  --line: #2c2724;
+  --accent: #e0614a;
   --shadow: rgba(0, 0, 0, 0.45);
   --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -16,12 +16,12 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #f6f0e8;
-  --surface: #efe7dc;
-  --fg: #231912;
-  --muted: #76624f;
-  --line: #e1d5c6;
-  --accent: #b4532a;
+  --bg: #f6f1eb;
+  --surface: #eee6dd;
+  --fg: #221a15;
+  --muted: #74655a;
+  --line: #e2d8cd;
+  --accent: #b23b27;
   --shadow: rgba(60, 35, 15, 0.18);
   color-scheme: light;
 }

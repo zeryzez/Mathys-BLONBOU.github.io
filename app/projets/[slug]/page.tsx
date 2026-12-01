@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: project.title,
     description: project.summary,
-    openGraph: { title: project.title, description: project.summary, images: [project.image] },
+    openGraph: { title: project.title, description: project.summary, ...(project.image && { images: [project.image] }) },
   };
 }
 
@@ -47,20 +47,29 @@ export default async function ProjectPage({ params }: Props) {
         <p className={styles.lead}>{project.summary}</p>
       </header>
 
-      <figure className={styles.media}>
-        {project.video ? (
-          <ProjectVideo src={project.video} poster={project.image} label={`Démonstration de ${project.title}`} />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={project.image} alt={`Capture de ${project.title}`} />
-        )}
-      </figure>
+      {(project.video || project.image) && (
+        <figure className={styles.media}>
+          {project.video ? (
+            <ProjectVideo src={project.video} poster={project.image ?? ""} label={`Démonstration de ${project.title}`} />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={project.image} alt={`Capture de ${project.title}`} />
+          )}
+        </figure>
+      )}
 
       <div className={styles.body}>
         <div className={styles.text}>
           {project.description.map((para) => (
             <p key={para}>{para}</p>
           ))}
+          {project.highlights && (
+            <ul className={styles.highlights}>
+              {project.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <dl className={styles.facts}>

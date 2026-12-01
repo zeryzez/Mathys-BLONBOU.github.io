@@ -1,8 +1,28 @@
 import Link from "next/link";
 import CopyEmail from "@/components/CopyEmail";
-import { profile } from "@/data/profile";
+import { profile, type Entry } from "@/data/profile";
 import { projects } from "@/data/projects";
 import styles from "./page.module.css";
+
+function EntryList({ items }: { items: Entry[] }) {
+  return (
+    <ul className={styles.entries}>
+      {items.map((e) => (
+        <li key={`${e.title}-${e.org}`} className={styles.entry}>
+          <span className={`mono ${styles.period}`}>{e.period}</span>
+          <div className={styles.entryBody}>
+            <p className={styles.entryTitle}>
+              {e.title}
+              {e.kind && <span className={styles.kind}>{e.kind}</span>}
+            </p>
+            <p className={styles.org}>{e.org}</p>
+            {e.details && <p className={styles.details}>{e.details}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Home() {
   return (
@@ -29,8 +49,28 @@ export default function Home() {
         </div>
         <figure className={styles.photo}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/mathys.webp" alt={`Portrait de ${profile.name}`} width={900} height={1200} />
+          <img src="/mathys.webp" alt={`Portrait de ${profile.name}`} width={574} height={584} />
         </figure>
+      </section>
+
+      {/* Parcours */}
+      <section id="parcours" className={styles.section} aria-labelledby="titre-parcours">
+        <div className="section-head mono">
+          <h2 id="titre-parcours" className={styles.sectionTitle}>
+            Parcours
+          </h2>
+          <span>Expérience · Formation</span>
+        </div>
+        <div className={styles.career}>
+          <div>
+            <h3 className={styles.colTitle}>Expérience</h3>
+            <EntryList items={profile.experience} />
+          </div>
+          <div>
+            <h3 className={styles.colTitle}>Formation</h3>
+            <EntryList items={profile.education} />
+          </div>
+        </div>
       </section>
 
       {/* Projets */}
@@ -55,8 +95,10 @@ export default function Home() {
                 <span className={styles.arrow} aria-hidden="true">
                   →
                 </span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={styles.thumb} src={p.image} alt="" loading="lazy" />
+                {p.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className={styles.thumb} src={p.image} alt="" loading="lazy" />
+                )}
               </Link>
             </li>
           ))}
@@ -74,21 +116,6 @@ export default function Home() {
         <div className={styles.about}>
           <p className={styles.aboutText}>{profile.about}</p>
           <div className={styles.aboutCols}>
-            <div>
-              <h3>Parcours</h3>
-              <ul className={styles.timeline}>
-                {profile.timeline.map((t) => (
-                  <li key={t.title}>
-                    <span className="mono">{t.period}</span>
-                    <span>
-                      <b>{t.title}</b>
-                      <br />
-                      {t.place}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
             <div>
               <h3>Stack</h3>
               <dl className={styles.stack}>
@@ -117,7 +144,7 @@ export default function Home() {
           <span>E-mail · LinkedIn</span>
         </div>
         <div className={styles.contact}>
-          <p className={styles.contactLead}>Un projet, une offre ou juste une question ? Écris-moi.</p>
+          <p className={styles.contactLead}>Une alternance, un stage, un projet ou juste une question ? Écris-moi.</p>
           <CopyEmail email={profile.email} />
           <ul className={styles.links}>
             <li>

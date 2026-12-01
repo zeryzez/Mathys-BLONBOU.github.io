@@ -64,14 +64,22 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
+/* Portrait détouré posé sur un aplat teinté par l'accent */
+.photo {
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 3px;
+  background:
+    radial-gradient(120% 80% at 50% 100%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 70%),
+    color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
 .photo img {
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: 35% 45%;
-  border-radius: 3px;
-  filter: saturate(0.85) sepia(0.12);
 }
 
 /* ---------- Sections ---------- */
@@ -84,6 +92,74 @@
 .sectionTitle {
   font: inherit;
   color: inherit;
+}
+
+/* ---------- Parcours ---------- */
+.career {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
+  padding-top: 28px;
+}
+
+.colTitle {
+  font-size: 14.5px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.period {
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.entryBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.entryTitle {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.kind {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.org {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.details {
+  font-size: 14.5px;
+  margin-top: 6px;
+  max-width: 52ch;
 }
 
 /* ---------- Projets ---------- */
@@ -187,35 +263,6 @@
   margin-bottom: 12px;
 }
 
-.aboutCols > div:first-child {
-  grid-column: 1 / -1;
-}
-
-.timeline {
-  display: flex;
-  flex-direction: column;
-}
-
-.timeline li {
-  display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
-  gap: 16px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 14.5px;
-  font-variant-numeric: tabular-nums;
-}
-
-.timeline li .mono {
-  padding-top: 2px;
-}
-
-.timeline b {
-  color: var(--fg);
-  font-weight: 500;
-}
-
 .stack {
   margin: 0;
   display: flex;
@@ -271,9 +318,10 @@
 
   .photo {
     order: -1;
-    width: 150px;
+    width: 160px;
   }
 
+  .career,
   .about,
   .aboutCols {
     grid-template-columns: 1fr;
