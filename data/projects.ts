@@ -62,20 +62,17 @@ export const projects: Project[] = [
     tech: ["Rust", "crate image", "HTML / JS"],
     github: "https://github.com/zeryzez/img-format-converter",
   },
+  // TODO: compléter Footer League (description, année, technos, liens).
   {
-    slug: "old-dvd",
-    title: "Old DVD",
-    year: 2025,
-    summary: "L'écran de veille DVD qui rebondit, avec un menu de magnétoscope rétro.",
-    description: [
-      "Un clin d'œil à l'écran de veille des vieux lecteurs DVD : le logo rebondit et change de couleur à chaque mur touché.",
-      "Un menu façon magnétoscope, piloté au clavier, permet de régler la vitesse et d'afficher plusieurs logos à la fois.",
-    ],
+    slug: "footer-league",
+    title: "Footer League",
+    year: 2026,
+    summary: "Description à compléter.",
+    description: ["Description à compléter."],
     category: "Web",
     context: "Projet perso",
-    status: "Terminé",
-    tech: ["JavaScript", "HTML / CSS", "SVG"],
-    github: "https://github.com/zeryzez/old-dvd",
+    status: "En cours",
+    tech: ["À préciser"],
   },
   {
     slug: "portfolio",

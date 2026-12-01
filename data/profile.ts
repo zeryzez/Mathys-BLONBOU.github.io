@@ -16,11 +16,9 @@ export const profile = {
   firstName: "Mathys",
   role: "Développeur · élève ingénieur",
   city: "Nancy",
-  // TODO: préciser (école / spécialité dès qu'elle est choisie).
-  status: "En cycle ingénieur",
   email: "mathys2004.b@gmail.com",
   intro:
-    "Diplômé du BUT Informatique de l'IUT Nancy-Charlemagne, je poursuis aujourd'hui en cycle ingénieur. C'est le jeu vidéo qui m'a amené à l'informatique.",
+    "Diplômé du BUT Informatique de l'IUT Nancy-Charlemagne, je suis maintenant élève ingénieur à l'Efrei Paris. C'est le jeu vidéo qui m'a amené à l'informatique.",
   introMore:
     "Entre l'alternance, les stages et mes projets perso, j'aime construire des outils utiles, du front jusqu'à la base de données.",
   about:
@@ -67,8 +65,8 @@ export const profile = {
     },
   ] satisfies Entry[],
   education: [
-    // TODO: nom de l'école d'ingénieur et dates.
-    { period: "2026 –", title: "Cycle ingénieur", org: "École à préciser" },
+    // TODO: confirmer l'année d'entrée et le rythme (alternance ?).
+    { period: "2026 – aujourd'hui", title: "Cycle ingénieur", org: "Efrei Paris" },
     { period: "2023 – 2026", title: "BUT Informatique, diplômé", org: "IUT Nancy-Charlemagne" },
     { period: "2022", title: "Bac général mention, spé. Maths et NSI", org: "Lycée Camille Claudel, Palaiseau" },
   ] satisfies Entry[],

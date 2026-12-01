@@ -4,53 +4,49 @@ import { profile, type Entry } from "@/data/profile";
 import { projects } from "@/data/projects";
 import styles from "./page.module.css";
 
-function EntryList({ items }: { items: Entry[] }) {
+function EntryGroup({ title, items }: { title: string; items: Entry[] }) {
   return (
-    <ul className={styles.entries}>
-      {items.map((e) => (
-        <li key={`${e.title}-${e.org}`} className={styles.entry}>
-          <span className={`mono ${styles.period}`}>{e.period}</span>
-          <div className={styles.entryBody}>
-            <p className={styles.entryTitle}>
-              {e.title}
-              {e.kind && <span className={styles.kind}>{e.kind}</span>}
-            </p>
-            <p className={styles.org}>{e.org}</p>
-            {e.details && <p className={styles.details}>{e.details}</p>}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div className={styles.group}>
+      <h3 className={styles.groupTitle}>{title}</h3>
+      <ul>
+        {items.map((e) => (
+          <li key={`${e.title}-${e.org}`} className={styles.entry}>
+            <span className={`mono ${styles.period}`}>{e.period}</span>
+            <div className={styles.entryBody}>
+              <p className={styles.entryTitle}>{e.title}</p>
+              <p className={styles.org}>{e.org}</p>
+              {e.details && <p className={styles.details}>{e.details}</p>}
+            </div>
+            {e.kind ? <span className={styles.kind}>{e.kind}</span> : <span />}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
 export default function Home() {
+  const facts = [
+    ...profile.stack.map((s) => ({ label: s.label, value: s.items.join(", ") })),
+    { label: "Langues", value: profile.languages.map((l) => `${l.name} (${l.level})`).join(", ") },
+    { label: "En dehors du code", value: `${profile.interests.join(", ")}.` },
+  ];
+
   return (
     <div className={`container ${styles.page}`}>
       {/* Présentation */}
       <section className={styles.hero} aria-labelledby="titre">
-        <div className={styles.heroText}>
-          <p className="mono">
-            {profile.role} · {profile.city}
-          </p>
-          <h1 id="titre" className={styles.title}>
-            Salut, moi c&apos;est <span>{profile.firstName}</span>.
-          </h1>
-          <p className={styles.lead}>
-            {profile.intro} <span>{profile.introMore}</span>
-          </p>
-          <div className={`mono ${styles.meta}`}>
-            <span>
-              <i className={styles.dot} aria-hidden="true" />
-              {profile.status}
-            </span>
-            <span>{profile.languages.map((l) => (l.level === "natif" ? l.code : `${l.code} ${l.level}`)).join(" · ")}</span>
-          </div>
-        </div>
         <figure className={styles.photo}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/mathys.webp" alt={`Portrait de ${profile.name}`} width={574} height={584} />
         </figure>
+        <p className="mono">{profile.role}</p>
+        <h1 id="titre" className={styles.title}>
+          Salut, moi c&apos;est <span>{profile.firstName}</span>.
+        </h1>
+        <p className={styles.lead}>
+          {profile.intro} <span>{profile.introMore}</span>
+        </p>
       </section>
 
       {/* Parcours */}
@@ -59,18 +55,10 @@ export default function Home() {
           <h2 id="titre-parcours" className={styles.sectionTitle}>
             Parcours
           </h2>
-          <span>Expérience · Formation</span>
+          <span>Du plus récent au plus ancien</span>
         </div>
-        <div className={styles.career}>
-          <div>
-            <h3 className={styles.colTitle}>Expérience</h3>
-            <EntryList items={profile.experience} />
-          </div>
-          <div>
-            <h3 className={styles.colTitle}>Formation</h3>
-            <EntryList items={profile.education} />
-          </div>
-        </div>
+        <EntryGroup title="Expérience" items={profile.experience} />
+        <EntryGroup title="Formation" items={profile.education} />
       </section>
 
       {/* Projets */}
@@ -111,28 +99,17 @@ export default function Home() {
           <h2 id="titre-apropos" className={styles.sectionTitle}>
             À propos
           </h2>
-          <span>{profile.city}, FR</span>
+          <span>Stack · Langues · Loisirs</span>
         </div>
-        <div className={styles.about}>
-          <p className={styles.aboutText}>{profile.about}</p>
-          <div className={styles.aboutCols}>
-            <div>
-              <h3>Stack</h3>
-              <dl className={styles.stack}>
-                {profile.stack.map((s) => (
-                  <div key={s.label}>
-                    <dt className="mono">{s.label}</dt>
-                    <dd>{s.items.join(", ")}</dd>
-                  </div>
-                ))}
-              </dl>
+        <p className={styles.aboutText}>{profile.about}</p>
+        <dl className={styles.facts}>
+          {facts.map((f) => (
+            <div key={f.label} className={styles.fact}>
+              <dt className="mono">{f.label}</dt>
+              <dd>{f.value}</dd>
             </div>
-            <div>
-              <h3>En dehors du code</h3>
-              <p className={styles.muted}>{profile.interests.join(", ")}.</p>
-            </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </section>
 
       {/* Contact */}
