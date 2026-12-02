@@ -26,7 +26,7 @@ export const profile = {
   intro:
     "Diplômé du BUT Informatique de l'IUT Nancy-Charlemagne, je suis maintenant élève ingénieur à l'Efrei Paris. C'est le jeu vidéo qui m'a amené à l'informatique.",
   introMore:
-    "Entre l'alternance, les stages et mes projets perso, j'aime construire des outils utiles, du front jusqu'à la base de données.",
+    "Entre l'alternance, les stages et mes projets perso, j'aime construire des outils utiles.",
   about:
     "Curieux et plutôt autodidacte, je me lance des défis perso sur LeetCode et je teste volontiers un nouveau langage sur un vrai projet, comme Rust, que j'utilise aussi bien en alternance que dans mes projets perso. Ce qui me fait avancer : comprendre comment les choses marchent. Et la sécurité, la direction que je veux donner à ma carrière.",
   languages: [
