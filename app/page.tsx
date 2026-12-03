@@ -170,16 +170,21 @@ export default function Home() {
 
       {/* À propos */}
       <section id="a-propos" className={styles.section} aria-labelledby="titre-apropos">
-        <header className={styles.head}>
-          <h2 id="titre-apropos" className={`${styles.h2}`}>
-            À propos
-          </h2>
-          <p className={`${styles.about}`}>{profile.about}</p>
-        </header>
+        <h2 id="titre-apropos" className={styles.h2}>
+          À propos
+        </h2>
+        {/* Le texte s'allume mot après mot pendant qu'on le lit en faisant défiler */}
+        <p className={styles.about}>
+          {profile.about.split(" ").map((w, i, all) => (
+            <span key={i} className={styles.aboutWord} style={{ "--k": i / all.length } as React.CSSProperties}>
+              {w}{" "}
+            </span>
+          ))}
+        </p>
         <dl className={styles.facts}>
           {facts.map((f) => (
-            <div key={f.label} className={`${styles.fact}`}>
-              <dt className={styles.label}>{f.label}</dt>
+            <div key={f.label} className={styles.fact}>
+              <dt>{f.label}</dt>
               <dd>{f.value}</dd>
             </div>
           ))}
