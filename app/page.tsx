@@ -76,28 +76,28 @@ export default function Home() {
       {/* Ce que je peux faire pour vous */}
       <section id="services" className={styles.section} aria-labelledby="titre-services">
         <header className={styles.head}>
-          <h2 id="titre-services" className={`${styles.h2}`}>
+          <h2 id="titre-services" className={styles.h2}>
             Ce que je peux faire pour vous
           </h2>
-          <p className={`${styles.intro}`}>
-            En parallèle de mes études, je réalise des projets en mon nom pour des clients.
-          </p>
+          <p className={styles.intro}>En parallèle de mes études, je réalise des projets en mon nom pour des clients.</p>
         </header>
         <ul className={styles.services}>
           {profile.services.map((s) => (
-            <li key={s.title} className={`${styles.service}`}>
+            <li key={s.title} className={styles.service}>
               <h3 className={styles.serviceTitle}>{s.title}</h3>
-              <p className={styles.serviceText}>{s.description}</p>
-              <p className={styles.proof}>
-                <span className={styles.label}>Déjà fait</span> {s.proof}
-              </p>
+              <div className={styles.serviceBody}>
+                <p className={styles.serviceText}>{s.description}</p>
+                <p className={styles.proof}>
+                  <b>Déjà fait :</b> {s.proof}
+                </p>
+              </div>
             </li>
           ))}
         </ul>
-        <p className={`${styles.quote}`}>
-          Un projet en tête ?{" "}
-          <a href={quoteHref} className={styles.quoteLink}>
-            Demander un devis <Arrow className={styles.nudge} />
+        <p className={styles.quote}>
+          Un projet en tête ?
+          <a href={quoteHref} className={`${styles.btn} ${styles.primary}`}>
+            Demander un devis <Arrow />
           </a>
         </p>
       </section>
