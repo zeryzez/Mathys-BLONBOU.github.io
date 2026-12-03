@@ -85,19 +85,14 @@ export default function Home() {
           {profile.services.map((s) => (
             <li key={s.title} className={styles.service}>
               <h3 className={styles.serviceTitle}>{s.title}</h3>
-              <div className={styles.serviceBody}>
-                <p className={styles.serviceText}>{s.description}</p>
-                <p className={styles.proof}>
-                  <b>Déjà fait :</b> {s.proof}
-                </p>
-              </div>
+              <p className={styles.serviceText}>{s.description}</p>
             </li>
           ))}
         </ul>
         <p className={styles.quote}>
-          Un projet en tête ?
-          <a href={quoteHref} className={`${styles.btn} ${styles.primary}`}>
-            Demander un devis <Arrow />
+          Un projet en tête ?{" "}
+          <a href={quoteHref} className={styles.quoteLink}>
+            Demander un devis <Arrow className={styles.nudge} />
           </a>
         </p>
       </section>
