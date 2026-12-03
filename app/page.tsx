@@ -193,25 +193,30 @@ export default function Home() {
 
       {/* Contact */}
       <section id="contact" className={`${styles.section} ${styles.contact}`} aria-labelledby="titre-contact">
-        <h2 id="titre-contact" className={styles.contactTitle}>
+        <h2 id="titre-contact" className={styles.h2}>
           Écrivez-moi
         </h2>
-        <p className={styles.contactIntro}>Une alternance, un stage, un projet pour votre activité ou juste une question : parlons-en.</p>
-        <CopyEmail email={profile.email} />
-        <div className={styles.pills}>
-          <a href={profile.links.cv} target="_blank" rel="noreferrer" className={styles.pill}>
-            CV (PDF) <Arrow dir="out" />
-          </a>
-          <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className={styles.pill}>
-            LinkedIn <Arrow dir="out" />
-          </a>
-          <a href={profile.links.github} target="_blank" rel="noreferrer" className={styles.pill}>
-            GitHub <Arrow dir="out" />
-          </a>
-          <a href={profile.links.leetcode} target="_blank" rel="noreferrer" className={styles.pill}>
-            LeetCode <Arrow dir="out" />
-          </a>
+        <p className={styles.intro}>Une alternance, un stage, un projet pour votre activité ou juste une question : parlons-en.</p>
+        <div className={styles.mail}>
+          <CopyEmail email={profile.email} />
         </div>
+        <ul className={styles.links}>
+          <li>
+            <a href={profile.links.cv} target="_blank" rel="noreferrer" className="link">
+              CV (PDF) <Arrow dir="out" />
+            </a>
+          </li>
+          <li>
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="link">
+              LinkedIn <Arrow dir="out" />
+            </a>
+          </li>
+          <li>
+            <a href={profile.links.github} target="_blank" rel="noreferrer" className="link">
+              GitHub <Arrow dir="out" />
+            </a>
+          </li>
+        </ul>
       </section>
     </div>
   );
