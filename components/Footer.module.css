@@ -11,11 +11,3 @@
   color: var(--muted);
 }
 
-.inner a {
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.inner a:hover {
-  color: var(--accent);
-}

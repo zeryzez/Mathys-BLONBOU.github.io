@@ -28,7 +28,7 @@ export const profile = {
   introMore:
     "Entre l'alternance, les stages et mes projets perso, j'aime construire des outils utiles.",
   about:
-    "Curieux et plutôt autodidacte, je me lance des défis perso sur LeetCode et je teste volontiers un nouveau langage sur un vrai projet, comme Rust, que j'utilise aussi bien en alternance que dans mes projets perso. Ce qui me fait avancer : comprendre comment les choses marchent. Et la sécurité, la direction que je veux donner à ma carrière.",
+    "Curieux de nature, j'aime comprendre comment les choses marchent, du matériel au logiciel : je monte mes PC moi-même et j'ai appris Rust sur un vrai projet, en alternance. Aujourd'hui, je partage mon temps entre le cycle ingénieur à l'Efrei et les sites web que je crée pour les artisans et indépendants de l'Essonne. La suite, je la vois dans la sécurité : c'est la direction que je veux donner à ma carrière.",
   languages: [
     { name: "Français", code: "FR", level: "natif" },
     { name: "Anglais", code: "EN", level: "B2" },
@@ -36,7 +36,6 @@ export const profile = {
   links: {
     github: "https://github.com/zeryzez",
     linkedin: "https://www.linkedin.com/in/mathys-blonbou-225a50257/",
-    leetcode: "https://leetcode.com/u/zeryzez/",
     cv: "/cv.pdf",
   },
   stack: [

@@ -27,7 +27,7 @@ All existing content stays (experience, education, stack, languages, interests):
 
 ## Positioning
 
-A developer and engineering student (BUT Informatique IUT Nancy-Charlemagne, now Efrei Paris engineering cycle) who ships real software in production contexts: Rust in EV charging infrastructure (OCPP proxy at Technocity), Oracle SQL data automation in a social-housing ERP (SIKOA). Came to computing through video games. Self-taught streak (LeetCode, picking up Rust on real projects). Available for general freelance development work, not only showcase websites. Since 2026 he builds and maintains websites for artisans and independents in Essonne. Career direction: security (confirmed Dec 2026).
+A developer and engineering student (BUT Informatique IUT Nancy-Charlemagne, now Efrei Paris engineering cycle) who ships real software in production contexts: Rust in EV charging infrastructure (OCPP proxy at Technocity), Oracle SQL data automation in a social-housing ERP (SIKOA). Came to computing through video games. Curious, likes to understand how things work, from hardware (builds his own PCs) to software (learned Rust on a real project). Available for general freelance development work, not only showcase websites. Since 2026 he builds and maintains websites for artisans and independents in Essonne. Career direction: security (confirmed Dec 2026).
 
 ## Operating Context
 
@@ -48,7 +48,7 @@ A developer and engineering student (BUT Informatique IUT Nancy-Charlemagne, now
 
 - Name: Mathys Blonbou. Voice: first person, plain, sincere French ("C'est le jeu vidéo qui m'a amené à l'informatique"), no corporate buzzwords.
 - Visual stance (owner's standing preference, Dec 2026): simple and efficient in appearance; the added value lives in small details (scroll effects, a refined background, micro-interactions) that make a visitor think "nice". Eccentric themed worlds (workshop, metro map, trading cards, hand-drawn zine) were explicitly rejected. Craft bar: linear.app, rauno.me, emilkowal.ski. He wants less linearity and more scroll motion, and long content (like the OCPP project) folded until clicked. The avatar and the globe were tried and removed (Dec 2026): too much complexity for what they added. Work proceeds section by section from a clean base, each effect added and validated one at a time.
-- Contact: blonboumathys.contact@gmail.com, GitHub zeryzez, LinkedIn, LeetCode, CV at `/cv.pdf`.
+- Contact: blonboumathys.contact@gmail.com, GitHub zeryzez, LinkedIn, CV at `/cv.pdf`. LeetCode was removed from the site at the owner's request (Dec 2026).
 
 ## Evidence on Hand
 

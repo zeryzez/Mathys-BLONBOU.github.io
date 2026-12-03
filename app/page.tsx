@@ -1,5 +1,4 @@
 import Arrow from "@/components/Arrow";
-import CopyEmail from "@/components/CopyEmail";
 import OcppDiagram from "@/components/OcppDiagram";
 import { profile, type Entry } from "@/data/profile";
 import { featuredProjects, otherProjects } from "@/data/projects";
@@ -198,7 +197,9 @@ export default function Home() {
         </h2>
         <p className={styles.intro}>Une alternance, un stage, un projet pour votre activité ou juste une question : parlons-en.</p>
         <div className={styles.mail}>
-          <CopyEmail email={profile.email} />
+          <a href={`mailto:${profile.email}`} className={styles.email}>
+            {profile.email}
+          </a>
         </div>
         <ul className={styles.links}>
           <li>
