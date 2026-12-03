@@ -49,7 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="contenu">{children}</main>
         <Footer />
-      </body>
+      {/* impeccable-live-start */}
+<script src="http://localhost:8400/live.js?token=dfefd45f-954c-455f-9b45-d14df5a7ca24"></script>
+{/* impeccable-live-end */}
+</body>
     </html>
   );
 }

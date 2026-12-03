@@ -270,6 +270,7 @@
 
 .serviceText {
   font-size: 17px;
+  color: color-mix(in srgb, var(--fg) 72%, var(--bg));
   text-wrap: pretty;
 }
 
