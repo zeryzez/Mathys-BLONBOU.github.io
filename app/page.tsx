@@ -1,6 +1,6 @@
 import Arrow from "@/components/Arrow";
 import CopyEmail from "@/components/CopyEmail";
-import ProjectDisclosure from "@/components/ProjectDisclosure";
+import OcppDiagram from "@/components/OcppDiagram";
 import { profile, type Entry } from "@/data/profile";
 import { featuredProjects, otherProjects } from "@/data/projects";
 import styles from "./page.module.css";
@@ -100,31 +100,46 @@ export default function Home() {
       {/* Réalisations */}
       <section id="realisations" className={styles.section} aria-labelledby="titre-realisations">
         <header className={styles.head}>
-          <h2 id="titre-realisations" className={`${styles.h2}`}>
+          <h2 id="titre-realisations" className={styles.h2}>
             Réalisations
           </h2>
         </header>
-
-        <div>
+        <div className={styles.works}>
           {featuredProjects.map((p) => (
-            <ProjectDisclosure key={p.slug} project={p} />
+            <details key={p.slug} className={styles.work}>
+              <summary className={styles.workRow}>
+                <span className={styles.workMeta}>{[p.context, p.year].filter(Boolean).join(" · ")}</span>
+                <span className={styles.workTitle}>{p.title}</span>
+                <span className={styles.plus} aria-hidden="true" />
+                <span className={styles.workDesc}>{p.summary}</span>
+              </summary>
+              <div className={styles.workOpen}>
+                <OcppDiagram caption />
+                <div>
+                  <ul className={styles.highlights}>
+                    {p.highlights?.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                  <a href={`/projets/${p.slug}/`} className={styles.workMore}>
+                    Lire l&apos;étude de cas <Arrow className={styles.nudge} />
+                  </a>
+                </div>
+              </div>
+            </details>
+          ))}
+          {otherProjects.map((p) => (
+            <div key={p.slug} className={styles.work}>
+              <div className={`${styles.workRow} ${styles.workStatic}`}>
+                <span className={styles.workMeta}>{p.category}</span>
+                <span className={styles.workTitle}>{p.title}</span>
+                <span className={styles.workTech}>{p.tech.join(" · ")}</span>
+                <span className={styles.workDesc}>{p.summary}</span>
+              </div>
+            </div>
           ))}
         </div>
-
-        <ul className={styles.works}>
-          {otherProjects.map((p) => (
-            <li key={p.slug} className={`${styles.work}`}>
-              <span className={`${styles.label} ${styles.category}`}>{p.category}</span>
-              <div>
-                <h3 className={styles.workTitle}>{p.title}</h3>
-                <p className={styles.org}>{p.summary}</p>
-                {p.description[0] && <p className={styles.details}>{p.description[0]}</p>}
-              </div>
-              {p.tech.length > 0 && <span className={`mono ${styles.workTech}`}>{p.tech.join(" · ")}</span>}
-            </li>
-          ))}
-        </ul>
-        <p className={`${styles.github}`}>
+        <p className={styles.github}>
           D&apos;autres projets perso, en Rust, Node et TypeScript, sont sur{" "}
           <a href={profile.links.github} target="_blank" rel="noreferrer" className="link">
             mon GitHub <Arrow dir="out" />

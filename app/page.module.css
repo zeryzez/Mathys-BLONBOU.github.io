@@ -314,33 +314,171 @@
   }
 }
 
-/* ---------- Réalisations ---------- */
-
+/* ---------- Réalisations : un index de lignes, le projet phare se déplie au clic ---------- */
 .works {
   border-top: 1px solid var(--line);
 }
 
-.category {
-  padding-top: 3px;
-}
-
 .work {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) auto;
-  gap: 6px 24px;
-  align-items: baseline;
-  padding: 22px 0;
+  position: relative;
   border-bottom: 1px solid var(--line);
 }
 
+/* Filet d'accent au survol et quand la ligne est ouverte */
+.work::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.work:hover::before,
+.work[open]::before {
+  transform: scaleX(1);
+}
+
+.workRow {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  gap: 6px 32px;
+  align-items: baseline;
+  padding: 28px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.workRow::-webkit-details-marker {
+  display: none;
+}
+
+.workStatic {
+  cursor: default;
+}
+
+.workMeta {
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
 .workTitle {
-  font-size: 19px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  transition: transform 0.5s var(--ease-out), color 0.3s;
+}
+
+.work:hover .workTitle {
+  transform: translateX(8px);
+  color: var(--accent);
+}
+
+.workDesc {
+  grid-column: 2;
+  max-width: 44em;
+  color: color-mix(in srgb, var(--fg) 72%, var(--bg));
+  text-wrap: pretty;
 }
 
 .workTech {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
   white-space: nowrap;
+}
+
+/* Le « + » tourne et devient « − » à l'ouverture */
+.plus {
+  position: relative;
+  align-self: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  transition: transform 0.5s var(--ease-out), background-color 0.3s, border-color 0.3s;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 1.6px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.work[open] .plus {
+  transform: rotate(180deg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.work[open] .plus::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.workOpen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 0 0 36px 212px;
+  animation: unfold 0.6s var(--ease-out) both;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 18px;
+  text-wrap: pretty;
+}
+
+.highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+}
+
+.workMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.workMore:hover .nudge {
+  transform: translateX(4px);
 }
 
 .github {
@@ -350,6 +488,19 @@
 
 .github a {
   color: var(--fg);
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
 /* ---------- Parcours : un rail qui se remplit au défilement ---------- */
@@ -488,26 +639,41 @@
     min-height: auto;
   }
 
-  .work,
   .fact {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* La catégorie passe après le titre : jamais d'étiquette au-dessus d'un titre */
-  .work > div {
-    order: 1;
+  /* Sur mobile : titre d'abord, puis la catégorie, jamais d'étiquette au-dessus */
+  .workRow {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .work .category {
-    order: 2;
-    padding-top: 0;
+  .workTitle {
+    grid-row: 1;
+    grid-column: 1;
   }
 
-  .work .workTech {
-    order: 3;
+  .plus {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .workMeta {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .workDesc {
+    grid-row: 3;
+    grid-column: 1 / -1;
   }
 
   .workTech {
-    white-space: normal;
+    display: none;
+  }
+
+  .workOpen {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
   }
 }
