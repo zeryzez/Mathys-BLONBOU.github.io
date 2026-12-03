@@ -7,25 +7,16 @@ import styles from "./page.module.css";
 
 const quoteHref = `mailto:${profile.email}?subject=${encodeURIComponent("Demande de devis")}`;
 
-function Timeline({ items }: { items: Entry[] }) {
-  return (
-    <ol className={styles.timeline}>
-      {items.map((e) => (
-        <li key={`${e.title}-${e.org}`} className={styles.step}>
-          <span className={`mono ${styles.when}`}>{e.period}</span>
-          <div className={styles.stepBody}>
-            <h4 className={styles.stepTitle}>
-              {e.title}
-              {e.kind && <span className={styles.kind}>{e.kind}</span>}
-            </h4>
-            <p className={styles.org}>{e.org}</p>
-            {e.details && <p className={styles.details}>{e.details}</p>}
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
+/** Le parcours complet, du plus récent au plus ancien, avec l'année et le type affichés en grand. */
+const journey: { entry: Entry; year: string; label: string }[] = [
+  { entry: profile.education[0], year: "2026", label: "Formation" },
+  { entry: profile.experience[0], year: "2026", label: "Freelance" },
+  { entry: profile.experience[1], year: "2025", label: "Alternance" },
+  { entry: profile.experience[2], year: "2025", label: "Stage" },
+  { entry: profile.education[1], year: "2023", label: "Formation" },
+  { entry: profile.experience[3], year: "2022", label: "Job saisonnier" },
+  { entry: profile.education[2], year: "2022", label: "Formation" },
+];
 
 /** Le nom, mot par mot et lettre par lettre : les lettres montent à l'arrivée et réagissent au survol. */
 function AnimatedName({ name }: { name: string }) {
@@ -148,21 +139,32 @@ export default function Home() {
       </section>
 
       {/* Parcours */}
-      <section id="parcours" className={styles.section} aria-labelledby="titre-parcours">
+      <section id="parcours" className={`${styles.section} ${styles.journey}`} aria-labelledby="titre-parcours">
         <header className={styles.head}>
-          <h2 id="titre-parcours" className={`${styles.h2}`}>
+          <h2 id="titre-parcours" className={styles.h2}>
             Parcours
           </h2>
         </header>
-        <div className={styles.parcours}>
-          <div>
-            <h3 className={styles.h3}>Expérience</h3>
-            <Timeline items={profile.experience} />
+        <div className={styles.journeyBody}>
+          {/* La grande année : elle change en fondu selon l'étape qui passe au milieu de l'écran */}
+          <div className={styles.yearStage} aria-hidden="true">
+            {journey.map(({ year, label }, i) => (
+              <div key={i} className={styles.yearBig}>
+                <b>{year}</b>
+                <span>{label}</span>
+              </div>
+            ))}
           </div>
-          <div>
-            <h3 className={styles.h3}>Formation</h3>
-            <Timeline items={profile.education} />
-          </div>
+          <ol className={styles.steps}>
+            {journey.map(({ entry: e }) => (
+              <li key={e.title} className={styles.step}>
+                <span className={`mono ${styles.when}`}>{e.period}</span>
+                <span className={styles.stepTitle}>{e.title}</span>
+                <span className={styles.org}>{e.org}</span>
+                {e.details && <p className={styles.details}>{e.details}</p>}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

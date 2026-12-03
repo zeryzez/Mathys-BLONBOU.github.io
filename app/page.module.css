@@ -209,19 +209,6 @@
   text-wrap: pretty;
 }
 
-.org {
-  color: var(--muted);
-  font-size: 15px;
-  text-wrap: pretty;
-}
-
-.details {
-  font-size: 15.5px;
-  margin-top: 8px;
-  max-width: 62ch;
-  text-wrap: pretty;
-}
-
 /* ---------- Services : une grande ligne par service ---------- */
 .services {
   border-top: 1px solid var(--line);
@@ -503,35 +490,71 @@
   }
 }
 
-/* ---------- Parcours : un rail qui se remplit au défilement ---------- */
-.parcours {
+/* ---------- Parcours : une grande année qui change au fil du défilement ---------- */
+.journey {
+  timeline-scope: --e0, --e1, --e2, --e3, --e4, --e5, --e6;
+}
+
+.journeyBody {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(32px, 6vw, 80px);
   align-items: start;
 }
 
-.timeline {
+.yearStage {
+  position: sticky;
+  top: 120px;
+  height: 320px;
+  display: none;
+}
+
+.yearBig {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+}
+
+.yearBig b {
+  font-size: clamp(96px, 12vw, 168px);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.82;
+}
+
+.yearBig span {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* Le rail : filet gris, et un filet d'accent qui se remplit au défilement */
+.steps {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding-left: 26px;
+  padding-left: 28px;
 }
 
-.timeline::before,
-.timeline::after {
+.steps::before,
+.steps::after {
   content: "";
   position: absolute;
   left: 4px;
-  top: 8px;
-  bottom: 8px;
+  top: 0;
+  bottom: 0;
   width: 1px;
   background: var(--line);
 }
 
-.timeline::after {
+.steps::after {
   background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(0);
 }
 
 .step {
@@ -539,48 +562,138 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding: 6vh 0;
 }
 
 .step::before {
   content: "";
   position: absolute;
-  left: -26px;
-  top: 6px;
+  left: -28px;
+  top: calc(6vh + 6px);
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--bg);
   border: 1px solid var(--accent);
-  z-index: 1;
-}
-
-.stepBody {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.stepTitle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-.kind {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--muted);
-  letter-spacing: 0;
 }
 
 .when {
   color: var(--muted);
+}
+
+.stepTitle {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.org {
+  color: var(--muted);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.details {
+  margin-top: 6px;
+  max-width: 54ch;
+  color: color-mix(in srgb, var(--fg) 72%, var(--bg));
+  text-wrap: pretty;
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .yearStage {
+      display: block;
+    }
+
+    /* L'étape lue s'éclaire, les autres restent en retrait */
+    .step {
+      opacity: 0.25;
+      animation: focus linear both;
+      animation-range: cover 25% cover 75%;
+    }
+
+    .step:nth-child(1) { view-timeline-name: --e0; animation-timeline: --e0; }
+    .step:nth-child(2) { view-timeline-name: --e1; animation-timeline: --e1; }
+    .step:nth-child(3) { view-timeline-name: --e2; animation-timeline: --e2; }
+    .step:nth-child(4) { view-timeline-name: --e3; animation-timeline: --e3; }
+    .step:nth-child(5) { view-timeline-name: --e4; animation-timeline: --e4; }
+    .step:nth-child(6) { view-timeline-name: --e5; animation-timeline: --e5; }
+    .step:nth-child(7) { view-timeline-name: --e6; animation-timeline: --e6; }
+
+    .yearBig {
+      animation: showYear linear both;
+      animation-range: cover 30% cover 70%;
+    }
+
+    .yearBig:nth-child(1) { animation-timeline: --e0; }
+    .yearBig:nth-child(2) { animation-timeline: --e1; }
+    .yearBig:nth-child(3) { animation-timeline: --e2; }
+    .yearBig:nth-child(4) { animation-timeline: --e3; }
+    .yearBig:nth-child(5) { animation-timeline: --e4; }
+    .yearBig:nth-child(6) { animation-timeline: --e5; }
+    .yearBig:nth-child(7) { animation-timeline: --e6; }
+
+    .steps::after {
+      animation: fill linear both;
+      animation-timeline: view();
+      animation-range: entry 50% exit 50%;
+    }
+  }
+}
+
+@keyframes focus {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  35%,
+  65% {
+    opacity: 1;
+  }
+}
+
+@keyframes showYear {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(10px);
+  }
+  25%,
+  75% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px);
+    filter: blur(10px);
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (max-width: 899px) {
+  .journeyBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step {
+    padding: 20px 0;
+  }
+
+  .step::before {
+    top: 26px;
+  }
 }
 
 /* ---------- À propos ---------- */
@@ -629,11 +742,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .parcours {
-    grid-template-columns: 1fr;
-  }
-}
-
+  
 @media (max-width: 640px) {
   .hero {
     min-height: auto;
